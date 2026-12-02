@@ -269,9 +269,9 @@
 
         <!-- Live Drive Sync Pill + Separate PDF Paper Trail Buttons -->
         <div class="flex flex-wrap items-center gap-2">
-          <span id="driveSyncTimestampPill" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200">
+          <button type="button" onclick="openSheetModal()" id="driveSyncTimestampPill" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition cursor-pointer">
             <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Google Drive Sync Ready
-          </span>
+          </button>
 
           <button onclick="printOrdersPaperTrail('calendar')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-semibold shadow-xs transition">
             <i class="fa-solid fa-file-pdf text-berry-200"></i>
@@ -2375,6 +2375,39 @@ function doPost(e) {
             renderAll();
             if (!silent) showToast(`Synced ${state.orders.length} orders from Cakeflakes_Orders!`, 'success');
           }
+        } else if (csvUrl) {
+          const res = await fetch(`${csvUrl}${csvUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
+          const text = await res.text();
+          const lines = text.split(/\r?\n/).filter(Boolean);
+          if (lines.length > 1) {
+            const remoteOrders = lines.slice(1).map((line, i) => {
+              const cols = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || line.split(',');
+              const clean = (idx) => (cols[idx] || '').replace(/^"|"$/g, '').trim();
+              return {
+                id: clean(0) || `CF26${String(i + 1).padStart(2, '0')}`,
+                pickupDate: parseShortSheetDate(clean(1)),
+                customerName: clean(2),
+                phone: clean(3),
+                eventType: clean(4) || 'Birthday',
+                themeTitle: clean(5),
+                tiers: clean(6) || '1 Tier',
+                tierSpecs: clean(7),
+                frostingColors: clean(8),
+                notes: clean(9),
+                totalPrice: parseFloat(clean(10)) || 0,
+                advancePaid: parseFloat(clean(11)) || 0,
+                advanceMode: clean(12) || 'Zelle',
+                finalPaid: parseFloat(clean(13)) || 0,
+                finalMode: (parseFloat(clean(13)) || 0) > 0 ? 'Zelle' : 'Pending',
+                phase: normalizePhaseLabel(clean(14))
+              };
+            }).filter(o => o.customerName);
+            state.orders = remoteOrders;
+            state.lastOrdersSyncAt = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            saveAllStorage();
+            renderAll();
+            if (!silent) showToast(`Loaded ${state.orders.length} orders from CSV feed!`, 'success');
+          }
         }
       } catch (err) {
         if (!silent) showToast('Could not reach Customer Orders Google Sheet.', 'info');
@@ -2394,10 +2427,10 @@ function doPost(e) {
         await fetch(state.sheetConfig.scriptUrl, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, order })
         });
-        setTimeout(() => refreshFromGoogleSheet(true), 1600);
+        setTimeout(() => refreshFromGoogleSheet(true), 1800);
       } catch (err) {
         console.error('Sheet push error:', err);
       }
