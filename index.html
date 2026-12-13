@@ -599,7 +599,16 @@
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span> Pending Due</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500"></span> Expenses</span>
             </div>
+            <button onclick="openLegacySheetModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-berry-50 hover:bg-berry-100 text-berry-800 border border-berry-200 text-xs font-semibold transition">
+              <i class="fa-solid fa-database"></i>
+              <span id="legacySheetBtnLabel">Connect Legacy Sheet</span>
+            </button>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa-800 bg-cream-50 px-2.5 py-1.5 rounded-xl border border-cream-300 cursor-pointer">
+              <input type="checkbox" id="includeLegacyRollupToggle" checked onchange="renderRollupAnalyticsTab()" class="accent-berry-700" />
+              <span>Include Legacy (<span id="legacyOrdersCountBadge">0</span>)</span>
+            </label>
             <select id="rollupYearSelect" onchange="setRollupYear(parseInt(this.value, 10))" class="px-3 py-1.5 text-xs font-bold bg-cream-50 border border-cream-300 rounded-xl">
+              <option value="2025">2025 Calendar Year</option>
               <option value="2026" selected>2026 Calendar Year</option>
               <option value="2027">2027 Calendar Year</option>
             </select>
@@ -1134,6 +1143,63 @@ function doPost(e) {
     </div>
   </div>
 
+  <!-- ======================================================================= -->
+  <!-- MODAL 7: READ-ONLY LEGACY ORDERS SHEET CONNECTION (SEPARATE WORKBOOK)   -->
+  <!-- ======================================================================= -->
+  <div id="legacySheetModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa-900/55 backdrop-blur-xs p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-3xl max-w-2xl w-full border border-cream-200 shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-cocoa-900">Connect Separate Legacy Orders Sheet (Read-Only)</h3>
+          <p class="text-xs text-cocoa-700/80">Leaves your active <strong>Cakeflakes_Orders</strong> sheet 100% untouched while rolling up historical orders into Tab 4.</p>
+        </div>
+        <button onclick="closeLegacySheetModal()" class="w-8 h-8 rounded-full bg-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold uppercase text-cocoa-800 mb-1">Option 1: Legacy Sheet Published CSV URL (Fastest — Zero Script Needed)</label>
+          <input type="url" id="inputLegacyCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=2141962698&single=true&output=csv" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+          <p class="text-[11px] text-cocoa-700/75 mt-1">In your legacy sheet: <strong>File &rarr; Share &rarr; Publish to web</strong> &rarr; pick your Legacy Orders tab &rarr; choose <strong>CSV</strong> &rarr; paste link above.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-cocoa-800 mb-1">Option 2: Legacy Sheet Read-Only Apps Script URL (Optional)</label>
+          <input type="url" id="inputLegacyScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button onclick="saveLegacySheetConfig()" class="px-4 py-2.5 rounded-xl bg-berry-700 hover:bg-berry-800 text-white text-xs sm:text-sm font-semibold">Save &amp; Sync Legacy Orders</button>
+        </div>
+        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase">Optional Read-Only Apps Script for Legacy Workbook (gid=2141962698)</span>
+            <button onclick="copyLegacyScript()" class="px-3 py-1 rounded-lg bg-white border border-cream-300 text-xs font-semibold">Copy Legacy Script</button>
+          </div>
+          <pre id="legacyScriptBlock" class="bg-cocoa-900 text-cream-100 p-3 rounded-xl text-[11px] overflow-x-auto leading-relaxed">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheets().find(s => String(s.getSheetId()) === '2141962698') || ss.getSheets()[0];
+  const tz = ss.getSpreadsheetTimeZone();
+  const fmtDate = (v) => v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : String(v || '').trim();
+  const rows = sheet.getDataRange().getValues();
+  const orders = rows.slice(1).filter(r => r[1] || r[2]).map((r, i) => ({
+    id: String(r[0] || `LEG-${i + 1}`).trim(),
+    pickupDate: fmtDate(r[1]),
+    customerName: String(r[2] || 'Legacy Customer').trim(),
+    eventType: String(r[4] || 'Birthday').trim(),
+    themeTitle: String(r[5] || '').trim(),
+    totalPrice: parseFloat(r[10]) || 0,
+    advancePaid: parseFloat(r[11]) || 0,
+    finalPaid: parseFloat(r[13]) || 0
+  }));
+  const json = JSON.stringify({ orders });
+  const cb = e && e.parameter && e.parameter.callback;
+  return cb
+    ? ContentService.createTextOutput(`${cb}(${json})`).setMimeType(ContentService.MimeType.JAVASCRIPT)
+    : ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. CONSTANTS, 5-PHASE CONFIGURATION & SEEDS
@@ -1148,6 +1214,8 @@ function doPost(e) {
 
     const STORAGE_KEYS = {
       ORDERS: 'cakeflakes_hub_orders_v3',
+      LEGACY_ORDERS: 'cakeflakes_hub_legacy_orders_v3',
+      LEGACY_CFG: 'cakeflakes_hub_legacy_cfg_v3',
       EXPENSES: 'cakeflakes_hub_expenses_v3',
       SHEET_CFG: 'cakeflakes_hub_sheet_cfg_v3',
       AMAZON_URL: 'cakeflakes_hub_amazon_url_v3',
@@ -1205,6 +1273,8 @@ function doPost(e) {
       activeTab: 'orders',
       ordersSubView: 'calendar',
       orders: [],
+      legacyOrders: [],
+      legacyConfig: { csvUrl: '', scriptUrl: '' },
       pendingOrderSyncIds: [],
       lastOrdersSyncAt: '',
       expenses: [],
@@ -1237,6 +1307,9 @@ function doPost(e) {
 
       if (state.sheetConfig.scriptUrl || state.sheetConfig.csvUrl) {
         refreshFromGoogleSheet(true);
+      }
+      if (state.legacyConfig.csvUrl || state.legacyConfig.scriptUrl) {
+        refreshLegacyOrdersSheet(true);
       }
       if (state.bankScriptUrl) {
         refreshBankReconcileSheet(true);
@@ -1324,6 +1397,12 @@ function doPost(e) {
         const o = localStorage.getItem(STORAGE_KEYS.ORDERS);
         if (o) state.orders = JSON.parse(o);
 
+        const leg = localStorage.getItem(STORAGE_KEYS.LEGACY_ORDERS);
+        if (leg) state.legacyOrders = JSON.parse(leg);
+
+        const legCfg = localStorage.getItem(STORAGE_KEYS.LEGACY_CFG);
+        if (legCfg) state.legacyConfig = JSON.parse(legCfg);
+
         const exp = localStorage.getItem(STORAGE_KEYS.EXPENSES);
         state.expenses = exp ? JSON.parse(exp) : JSON.parse(JSON.stringify(CHASE_CREDIT_4052_SEED));
 
@@ -1345,6 +1424,8 @@ function doPost(e) {
     function saveAllStorage() {
       try {
         localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_KEYS.LEGACY_ORDERS, JSON.stringify(state.legacyOrders));
+        localStorage.setItem(STORAGE_KEYS.LEGACY_CFG, JSON.stringify(state.legacyConfig));
         localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(state.expenses));
         localStorage.setItem(STORAGE_KEYS.SHEET_CFG, JSON.stringify(state.sheetConfig));
         localStorage.setItem(STORAGE_KEYS.AMAZON_URL, state.amazonScriptUrl);
@@ -2232,10 +2313,27 @@ function doPost(e) {
             );
 
             state.orders = [...remoteOrders, ...unconfirmedLocal];
+            if (Array.isArray(json.legacyOrders)) {
+              state.legacyOrders = json.legacyOrders.map((r, i) => ({
+                id: String(r.id || `LEG-${i + 1}`).trim(),
+                pickupDate: parseShortSheetDate(r.pickupDate),
+                customerName: String(r.customerName || 'Legacy Customer').trim(),
+                phone: String(r.phone || '').trim(),
+                eventType: String(r.eventType || 'Birthday').trim(),
+                themeTitle: String(r.themeTitle || '').trim(),
+                tiers: String(r.tiers || '1 Tier').trim(),
+                totalPrice: parseFloat(r.totalPrice) || 0,
+                advancePaid: parseFloat(r.advancePaid) || 0,
+                advanceMode: String(r.advanceMode || 'Zelle').trim(),
+                finalPaid: parseFloat(r.finalPaid) || 0,
+                phase: FINAL_PHASE,
+                isLegacy: true
+              }));
+            }
             state.lastOrdersSyncAt = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
             saveAllStorage();
             renderAll();
-            if (!silent) showToast(`Synced ${state.orders.length} orders from Cakeflakes_Orders!`, 'success');
+            if (!silent) showToast(`Synced ${state.orders.length} active + ${state.legacyOrders.length} legacy orders!`, 'success');
           }
         } else if (state.sheetConfig.csvUrl) {
           const res = await fetch(`${state.sheetConfig.csvUrl}${state.sheetConfig.csvUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`);
@@ -2416,6 +2514,75 @@ function doPost(e) {
       copyTextViaTextarea(document.getElementById('bankScriptBlock').textContent, 'Copied Chase Bank Reconciliation Apps Script!');
     }
 
+    function openLegacySheetModal() {
+      document.getElementById('inputLegacyCsvUrl').value = state.legacyConfig.csvUrl || '';
+      document.getElementById('inputLegacyScriptUrl').value = state.legacyConfig.scriptUrl || '';
+      const m = document.getElementById('legacySheetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLegacySheetModal() {
+      const m = document.getElementById('legacySheetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveLegacySheetConfig() {
+      state.legacyConfig.csvUrl = document.getElementById('inputLegacyCsvUrl').value.trim();
+      state.legacyConfig.scriptUrl = document.getElementById('inputLegacyScriptUrl').value.trim();
+      saveAllStorage();
+      closeLegacySheetModal();
+      refreshLegacyOrdersSheet(false);
+    }
+
+    function copyLegacyScript() {
+      copyTextViaTextarea(document.getElementById('legacyScriptBlock').textContent, 'Copied Read-Only Legacy Orders Apps Script!');
+    }
+
+    async function refreshLegacyOrdersSheet(silent = false) {
+      try {
+        if (state.legacyConfig.scriptUrl) {
+          const json = await fetchJsonp(state.legacyConfig.scriptUrl);
+          if (json && Array.isArray(json.orders)) {
+            state.legacyOrders = json.orders.map((r, i) => ({
+              id: String(r.id || `LEG-${i + 1}`).trim(),
+              pickupDate: parseShortSheetDate(r.pickupDate),
+              customerName: String(r.customerName || 'Legacy Customer').trim(),
+              eventType: String(r.eventType || 'Birthday').trim(),
+              themeTitle: String(r.themeTitle || '').trim(),
+              totalPrice: parseFloat(r.totalPrice) || 0,
+              advancePaid: parseFloat(r.advancePaid) || 0,
+              finalPaid: parseFloat(r.finalPaid) || 0,
+              phase: FINAL_PHASE,
+              isLegacy: true
+            }));
+            saveAllStorage();
+            renderRollupAnalyticsTab();
+            if (!silent) showToast(`Loaded ${state.legacyOrders.length} legacy orders!`, 'success');
+          }
+        } else if (state.legacyConfig.csvUrl) {
+          const sep = state.legacyConfig.csvUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${state.legacyConfig.csvUrl}${sep}_t=${Date.now()}`);
+          const text = await res.text();
+          const parsed = parseOrdersCsvText(text).map((o, i) => ({
+            ...o,
+            id: o.id || `LEG-${i + 1}`,
+            phase: FINAL_PHASE,
+            isLegacy: true
+          }));
+          if (parsed.length > 0) {
+            state.legacyOrders = parsed;
+            saveAllStorage();
+            renderRollupAnalyticsTab();
+            if (!silent) showToast(`Loaded ${state.legacyOrders.length} legacy orders from CSV!`, 'success');
+          }
+        }
+      } catch (err) {
+        if (!silent) showToast('Could not reach Legacy Orders sheet.', 'info');
+      }
+    }
+
     // =========================================================================
     // 10. TAB 4: MONTHLY & QUARTERLY ROLLUP ANALYTICS & GRAPH
     // =========================================================================
@@ -2429,6 +2596,16 @@ function doPost(e) {
       const yearPrefix = `${yr}-`;
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const fullMonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      const includeLegacy = document.getElementById('includeLegacyRollupToggle')?.checked !== false;
+      const legBadge = document.getElementById('legacyOrdersCountBadge');
+      if (legBadge) legBadge.textContent = (state.legacyOrders || []).length;
+      const legBtnLbl = document.getElementById('legacySheetBtnLabel');
+      if (legBtnLbl) {
+        legBtnLbl.textContent = (state.legacyOrders || []).length > 0
+          ? `Legacy Sheet (${state.legacyOrders.length})`
+          : 'Connect Legacy Sheet';
+      }
 
       const lblEl = document.getElementById('rollupYearLabelKpi');
       if (lblEl) lblEl.textContent = yr;
@@ -2444,7 +2621,11 @@ function doPost(e) {
         expenses: 0
       }));
 
-      state.orders.forEach(o => {
+      const analyticsOrderSource = includeLegacy
+        ? [...state.orders, ...(state.legacyOrders || [])]
+        : state.orders;
+
+      analyticsOrderSource.forEach(o => {
         const dt = String(o.pickupDate || '');
         if (!dt.startsWith(yearPrefix)) return;
         const mIdx = parseInt(dt.slice(5, 7), 10) - 1;
