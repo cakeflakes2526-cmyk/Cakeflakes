@@ -109,7 +109,6 @@
   <!-- ======================================================================= -->
   <div id="pinLockOverlay" class="fixed inset-0 z-50 bg-cream-50 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-9 border border-cream-200 shadow-2xl text-center space-y-6">
-      <!-- Cakeflakes Medallion -->
       <div class="w-16 h-16 mx-auto rounded-full border-2 border-cocoa-900 bg-cream-50 flex items-center justify-center shadow-xs">
         <svg viewBox="0 0 64 64" class="w-11 h-11 text-cocoa-900" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 14c-3 3-3 8 0 11l14 14M15 17l11 11M21 11l11 11" />
@@ -125,7 +124,6 @@
         <p class="text-xs text-cocoa-700/80 mt-1">Enter your 4-digit bakery PIN to unlock orders, ledgers &amp; bank reconciliation</p>
       </div>
 
-      <!-- 4 PIN Dots -->
       <div class="flex items-center justify-center gap-3.5 py-1" id="pinDotsRow">
         <span class="pin-dot w-4 h-4 rounded-full border-2 border-cocoa-900 bg-transparent transition"></span>
         <span class="pin-dot w-4 h-4 rounded-full border-2 border-cocoa-900 bg-transparent transition"></span>
@@ -135,7 +133,6 @@
 
       <p id="pinErrorMsg" class="text-xs font-semibold text-rose-600 h-4"></p>
 
-      <!-- Touch Keypad -->
       <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
         <button type="button" onclick="pressPinDigit('1')" class="h-13 py-3 rounded-2xl bg-cream-50 hover:bg-cream-200 active:scale-95 border border-cream-200 font-bold text-lg text-cocoa-900 transition">1</button>
         <button type="button" onclick="pressPinDigit('2')" class="h-13 py-3 rounded-2xl bg-cream-50 hover:bg-cream-200 active:scale-95 border border-cream-200 font-bold text-lg text-cocoa-900 transition">2</button>
@@ -158,9 +155,7 @@
   <!-- ======================================================================= -->
   <header class="bg-white border-b border-cream-200 sticky top-0 z-30 shadow-xs no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-2.5 space-y-3">
-      <!-- Brand Row + Global Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Brand Identity with Cakeflakes Utensil Medallion -->
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-full border-2 border-cocoa-900 bg-cream-50 flex items-center justify-center shrink-0 shadow-xs">
             <svg viewBox="0 0 64 64" class="w-8 h-8 text-cocoa-900" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -179,7 +174,6 @@
           </div>
         </div>
 
-        <!-- Global Actions -->
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="openNewOrderModal()" class="inline-flex items-center gap-1.5 bg-berry-700 hover:bg-berry-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-xs active:scale-95 transition">
             <i class="fa-solid fa-plus"></i>
@@ -224,7 +218,7 @@
         </button>
         <button id="hubTab-traffic" onclick="switchHubTab('traffic')" class="hub-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-cream-100 text-cocoa-800 hover:bg-cream-200">
           <i class="fa-solid fa-chart-line"></i>
-          <span>4. Traffic &amp; Leads</span>
+          <span>4. Monthly Analytics &amp; Rollups</span>
         </button>
         <button id="hubTab-reconcile" onclick="switchHubTab('reconcile')" class="hub-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-cream-100 text-cocoa-800 hover:bg-cream-200">
           <i class="fa-solid fa-scale-balanced"></i>
@@ -240,13 +234,12 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: OPEN ORDERS & PRODUCTION CALENDAR (SPLIT SUB-VIEWS + PDF PRINT) -->
+    <!-- TAB 1: OPEN ORDERS & PRODUCTION CALENDAR (SPLIT SUB-TABS + PDF PRINT) -->
     <!-- ===================================================================== -->
-    <div id="tabPanel-orders" class="space-y-4">
-      <!-- Dedicated Sub-Tab Bar (Calendar View vs. Open Orders) + Sync Status + Separate PDF Print -->
-      <section class="bg-white rounded-2xl p-3 sm:p-4 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Sub-Tab Switcher -->
-        <div class="flex flex-wrap items-center gap-2">
+    <div id="tabPanel-orders" class="space-y-5">
+      <!-- Top Sub-Navigation Bar -->
+      <section class="bg-white rounded-2xl p-3.5 sm:p-4 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2.5">
           <div class="inline-flex bg-cream-100 p-1 rounded-2xl border border-cream-200">
             <button id="ordersSubBtn-calendar" onclick="switchOrdersSubView('calendar')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-berry-700 text-white shadow-xs">
               <i class="fa-regular fa-calendar-days"></i>
@@ -258,145 +251,144 @@
             </button>
           </div>
 
-          <!-- Show Delivered Toggle -->
-          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 cursor-pointer select-none">
-            <span class="text-xs font-bold text-cocoa-800">Show Delivered:</span>
-            <span id="showCompletedStatusText" class="text-xs font-bold text-berry-700">OFF</span>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-cocoa-800 cursor-pointer bg-cream-50 px-3 py-2 rounded-xl border border-cream-300">
+            <span>Show Delivered:</span>
+            <span id="showCompletedStatusText" class="font-bold text-berry-700">OFF</span>
             <input type="checkbox" id="showCompletedToggle" onchange="toggleShowCompleted()" class="sr-only peer" />
-            <div class="relative w-10 h-5 bg-cream-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+            <div class="w-9 h-5 bg-cream-300 peer-checked:bg-emerald-600 rounded-full relative transition">
+              <div class="w-3.5 h-3.5 bg-white rounded-full absolute top-0.5 left-0.5 transition peer-checked:translate-x-4"></div>
+            </div>
           </label>
         </div>
 
-        <!-- Live Drive Sync Pill + Separate PDF Paper Trail Buttons -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openSheetModal()" id="driveSyncTimestampPill" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition cursor-pointer">
-            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Google Drive Sync Ready
+          <button onclick="openSheetModal()" id="driveSyncTimestampPill" class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition">
+            <i class="fa-solid fa-cloud-check mr-1"></i> Google Drive Sync Ready
           </button>
 
-          <button onclick="printOrdersPaperTrail('calendar')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-semibold shadow-xs transition">
-            <i class="fa-solid fa-file-pdf text-berry-200"></i>
+          <button onclick="printOrdersPaperTrail('calendar')" class="inline-flex items-center gap-1.5 bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs transition">
+            <i class="fa-solid fa-print"></i>
             <span>Calendar PDF</span>
           </button>
 
-          <button onclick="printOrdersPaperTrail('orders')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-semibold shadow-xs transition">
-            <i class="fa-solid fa-file-pdf text-emerald-300"></i>
+          <button onclick="printOrdersPaperTrail('orders')" class="inline-flex items-center gap-1.5 bg-cocoa-800 hover:bg-cocoa-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs transition">
+            <i class="fa-solid fa-file-pdf"></i>
             <span>Orders PDF</span>
           </button>
 
-          <button onclick="exportOrdersCsv()" class="px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-900 border border-cream-300 text-xs font-semibold">
-            <i class="fa-solid fa-download mr-1"></i> CSV
+          <button onclick="exportOrdersCsv()" class="inline-flex items-center gap-1.5 bg-cream-100 hover:bg-cream-200 text-cocoa-900 border border-cream-300 text-xs font-semibold px-3 py-2 rounded-xl transition">
+            <i class="fa-solid fa-download"></i>
+            <span>CSV</span>
           </button>
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SUB-VIEW A: FULL-PAGE IPAD PRODUCTION CALENDAR                      -->
-      <!-- =================================================================== -->
-      <section id="ordersSubPanel-calendar" class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
-        <div id="printableCalendarArea" class="bg-white">
-          <!-- Print-Only Paper Trail Header -->
-          <div class="print-only-header hidden items-center justify-between border-b-2 border-cocoa-900 pb-3 mb-3">
+      <!-- SUB-VIEW A: FULL-PAGE PRODUCTION CALENDAR -->
+      <div id="ordersSubPanel-calendar" class="space-y-4">
+        <section id="printableCalendarArea" class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
+          <div class="print-only-header hidden items-center justify-between border-b-2 border-cocoa-900 px-5 py-3 bg-white">
             <div>
               <h2 class="font-serif text-xl font-bold text-cocoa-900">CAKEFLAKES LLC — Production Calendar Paper Trail</h2>
               <p class="text-xs text-cocoa-700">Bothell, WA • Printed <span id="printCalGeneratedDate"></span></p>
             </div>
-            <div class="text-right">
-              <p id="printCalMonthBadge" class="font-serif text-lg font-bold text-cocoa-900"></p>
-              <p id="printCalOrderSummary" class="text-xs text-cocoa-700"></p>
+            <div class="text-right text-xs font-bold text-cocoa-900">
+              <span id="printCalMonthBadge"></span><br />
+              <span id="printCalOrderSummary" class="text-berry-700"></span>
             </div>
           </div>
 
-          <!-- Calendar Toolbar -->
-          <div class="px-4 sm:px-6 py-3.5 bg-cream-100/90 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex flex-wrap items-center gap-3">
+          <div class="px-5 py-4 bg-cream-100/70 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
               <h2 id="calendarMonthHeading" class="font-serif text-xl sm:text-2xl font-bold text-cocoa-900">December 2026</h2>
-              <div class="inline-flex bg-white border border-cream-300 rounded-xl p-0.5 shadow-2xs">
-                <button onclick="navigateMonth(-1)" class="w-9 h-9 rounded-lg hover:bg-cream-100 text-xs font-bold"><i class="fa-solid fa-chevron-left"></i></button>
-                <button onclick="jumpToTodayMonth()" class="px-3.5 py-1.5 text-xs font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition">Today</button>
-                <button onclick="navigateMonth(1)" class="w-9 h-9 rounded-lg hover:bg-cream-100 text-xs font-bold"><i class="fa-solid fa-chevron-right"></i></button>
+              <div class="inline-flex items-center gap-1 no-print">
+                <button onclick="navigateMonth(-1)" class="w-9 h-9 rounded-xl bg-white border border-cream-300 hover:bg-cream-100 text-cocoa-800 flex items-center justify-center transition"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                <button onclick="jumpToTodayMonth()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">Today</button>
+                <button onclick="navigateMonth(1)" class="w-9 h-9 rounded-xl bg-white border border-cream-300 hover:bg-cream-100 text-cocoa-800 flex items-center justify-center transition"><i class="fa-solid fa-chevron-right text-xs"></i></button>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                Today: <span id="todayHighlightLabel"></span>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                <span>Today: <strong id="todayHighlightLabel">Dec 12, 2026</strong></span>
               </span>
-              <button onclick="printOrdersPaperTrail('calendar')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-berry-700 hover:bg-berry-800 text-white text-xs font-semibold shadow-xs">
-                <i class="fa-solid fa-print"></i> Print / Save Calendar PDF
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-red-600 text-white shadow-xs">
+                <i class="fa-solid fa-holly-berry text-[11px]"></i>
+                <span>Christmas Cake = Cranberry Red</span>
+              </span>
+              <button onclick="printOrdersPaperTrail('calendar')" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-cream-300 hover:bg-cream-100 text-cocoa-900 transition">
+                <i class="fa-solid fa-print text-berry-700"></i>
+                <span>Print / Save Calendar PDF</span>
               </button>
             </div>
           </div>
 
-          <!-- Weekday Headers -->
-          <div class="grid grid-cols-7 bg-cream-50 border-b border-cream-200 text-center py-2.5 text-xs font-bold uppercase tracking-wider text-cocoa-800">
+          <div class="grid grid-cols-7 bg-cream-50 border-b border-cream-200 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cocoa-700 py-2.5">
             <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
           </div>
+          <div id="calendarDaysGrid" class="grid grid-cols-7 divide-x divide-y divide-cream-200 bg-cream-100/40"></div>
+        </section>
+      </div>
 
-          <!-- Full-Page iPad Calendar Grid -->
-          <div id="calendarDaysGrid" class="grid grid-cols-7 divide-x divide-y divide-cream-200 bg-white"></div>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- SUB-VIEW B: DEDICATED OPEN ORDERS & PRODUCTION QUEUE                -->
-      <!-- =================================================================== -->
-      <div id="ordersSubPanel-list" class="hidden space-y-4">
-        <!-- KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- SUB-VIEW B: DEDICATED OPEN ORDERS & COUNTDOWN QUEUE -->
+      <div id="ordersSubPanel-list" class="hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 no-print">
           <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-cocoa-700">Active Open Queue</span>
-            <div id="kpiActiveOrders" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">0</div>
-            <p class="text-[11px] text-cocoa-700/75 mt-0.5">Phases 1–4 open</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Active Open Queue</span>
+            <div id="kpiActiveOrders" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">0</div>
+            <p class="text-xs text-cocoa-700/75 mt-1">Phases 1–4 open</p>
           </div>
-          <div class="bg-white rounded-2xl p-4 border-l-4 border-l-amber-500 border border-cream-200 shadow-xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Baking &amp; Designing</span>
-            <div id="kpiInProgressOrders" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">0</div>
-            <p class="text-[11px] text-cocoa-700/75 mt-0.5">In kitchen production</p>
+          <div class="bg-white rounded-2xl p-4 border border-cream-200 border-l-4 border-l-amber-500 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Baking &amp; Designing</span>
+            <div id="kpiInProgressOrders" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">0</div>
+            <p class="text-xs text-cocoa-700/75 mt-1">In kitchen production</p>
           </div>
-          <div class="bg-white rounded-2xl p-4 border-l-4 border-l-purple-600 border border-cream-200 shadow-xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-900">Ready for Pickup</span>
-            <div id="kpiReadyOrders" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">0</div>
-            <p class="text-[11px] text-cocoa-700/75 mt-0.5">Boxed &amp; chilled</p>
+          <div class="bg-white rounded-2xl p-4 border border-cream-200 border-l-4 border-l-purple-600 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-900">Ready for Pickup</span>
+            <div id="kpiReadyOrders" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">0</div>
+            <p class="text-xs text-cocoa-700/75 mt-1">Boxed &amp; chilled</p>
           </div>
-          <div class="bg-white rounded-2xl p-4 border-l-4 border-l-berry-600 border border-cream-200 shadow-xs">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-berry-900">Open Pipeline Value</span>
-            <div id="kpiOpenOrderValue" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">$0.00</div>
-            <p class="text-[11px] text-cocoa-700/75 mt-0.5">Contracted open total</p>
+          <div class="bg-white rounded-2xl p-4 border border-cream-200 border-l-4 border-l-berry-600 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-berry-800">Open Pipeline Value</span>
+            <div id="kpiOpenOrderValue" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">$0.00</div>
+            <p class="text-xs text-cocoa-700/75 mt-1">Contracted open total</p>
           </div>
         </div>
 
-        <!-- Phase Filter Pills & Search -->
-        <section class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div id="phaseFilterPillsContainer" class="flex flex-wrap items-center gap-1.5"></div>
+        <section class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-1.5" id="phaseFilterPillsContainer"></div>
+
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" id="orderSearchInput" oninput="renderOrdersTab()" placeholder="Search customer, ID, theme..." class="px-3.5 py-2 text-xs sm:text-sm bg-cream-50 border border-cream-300 rounded-xl w-56" />
-            <button onclick="printOrdersPaperTrail('orders')" class="px-3.5 py-2 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-semibold shadow-xs">
-              <i class="fa-solid fa-print mr-1"></i> Print / Save Orders PDF
+            <div class="relative flex-1 sm:flex-initial">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-cocoa-700/50 text-xs"></i>
+              <input type="text" id="orderSearchInput" oninput="renderOrdersTab()" placeholder="Search customer, ID, theme..." class="w-full sm:w-56 pl-8 pr-3 py-2 text-xs sm:text-sm bg-cream-50 border border-cream-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-berry-600/40" />
+            </div>
+
+            <button onclick="printOrdersPaperTrail('orders')" class="inline-flex items-center gap-1.5 bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+              <i class="fa-solid fa-print"></i>
+              <span>Print / Save Orders PDF</span>
             </button>
           </div>
         </section>
 
-        <!-- Printable Production Orders Queue Table -->
         <section id="printableOrdersArea" class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
-          <!-- Print-Only Paper Trail Header -->
-          <div class="print-only-header hidden items-center justify-between border-b-2 border-cocoa-900 pb-3 mb-3">
+          <div class="print-only-header hidden items-center justify-between border-b-2 border-cocoa-900 px-5 py-3 bg-white">
             <div>
               <h2 class="font-serif text-xl font-bold text-cocoa-900">CAKEFLAKES LLC — Open Orders Paper Trail</h2>
               <p class="text-xs text-cocoa-700">Bothell, WA • Printed <span id="printOrdGeneratedDate"></span></p>
             </div>
-            <div class="text-right">
-              <p id="printOrdCountBadge" class="font-serif text-base font-bold text-cocoa-900"></p>
-              <p id="printOrdTotalBadge" class="text-xs font-semibold text-cocoa-700"></p>
+            <div class="text-right text-xs font-bold text-cocoa-900">
+              <span id="printOrdCountBadge"></span><br />
+              <span id="printOrdTotalBadge" class="text-berry-700"></span>
             </div>
           </div>
 
-          <div class="px-5 py-4 bg-cream-100/80 border-b border-cream-200 flex items-center justify-between no-print">
+          <div class="px-5 py-4 bg-cream-100/70 border-b border-cream-200 flex items-center justify-between">
             <div>
-              <h3 class="font-serif text-lg font-bold text-cocoa-900">Production Orders &amp; Countdown Queue</h3>
+              <h2 class="font-serif text-xl font-bold text-cocoa-900">Production Orders &amp; Countdown Queue</h2>
               <p class="text-xs text-cocoa-700/80">Every edit updates that exact Order ID row in Google Drive—never creating duplicate rows.</p>
             </div>
-            <button onclick="openNewOrderModal()" class="px-3.5 py-2 rounded-xl bg-berry-700 hover:bg-berry-800 text-white text-xs font-semibold shadow-xs">+ Add Order</button>
+            <button onclick="openNewOrderModal()" class="text-xs font-semibold bg-berry-700 hover:bg-berry-800 text-white px-3.5 py-2 rounded-xl transition no-print">+ Add Order</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -415,9 +407,7 @@
               <tbody id="ordersTableBody" class="divide-y divide-cream-200 text-sm"></tbody>
             </table>
           </div>
-          <div id="ordersEmptyState" class="hidden py-10 text-center text-sm text-cocoa-700/80">
-            No matching orders found. Toggle <strong>Show Delivered</strong> ON or click <strong>+ New Order</strong>.
-          </div>
+          <div id="ordersEmptyState" class="hidden py-12 text-center text-sm text-cocoa-700">No matching orders found. Toggle <strong>Show Delivered ON</strong> or click <strong>+ New Order</strong>.</div>
         </section>
       </div>
     </div>
@@ -428,56 +418,50 @@
     <div id="tabPanel-income" class="hidden space-y-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Total Contracted Revenue</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Total Contracted Sales</span>
           <div id="incKpiContracted" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">$0.00</div>
-          <p id="incKpiCount" class="text-xs text-cocoa-700/75 mt-1">Across 0 orders</p>
+          <p id="incKpiOrderCount" class="text-xs text-cocoa-700/75 mt-1">Across 0 orders</p>
         </div>
         <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200 shadow-xs">
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Collected to Date</span>
           <div id="incKpiCollected" class="text-2xl sm:text-3xl font-bold text-emerald-900 mt-2 tabular-nums">$0.00</div>
-          <p class="text-xs text-emerald-800/80 mt-1">Deposits + Pickup Balances</p>
+          <p class="text-xs text-emerald-800/80 mt-1">Advances + Pickup Settlements</p>
         </div>
         <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 shadow-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Pending Balance Due</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Pending Pickup Balance</span>
           <div id="incKpiPending" class="text-2xl sm:text-3xl font-bold text-amber-900 mt-2 tabular-nums">$0.00</div>
-          <p id="incKpiPendingCount" class="text-xs text-amber-800/80 mt-1">0 orders due at pickup</p>
+          <p id="incKpiPendingCount" class="text-xs text-amber-800/80 mt-1">0 orders due on pickup</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs space-y-1.5 text-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700 block mb-1">Collected by Payment Mode</span>
-          <div class="flex justify-between"><span>Zelle</span><strong id="incModeZelle" class="tabular-nums">$0.00</strong></div>
-          <div class="flex justify-between"><span>Credit Card</span><strong id="incModeCard" class="tabular-nums">$0.00</strong></div>
-          <div class="flex justify-between"><span>Cash</span><strong id="incModeCash" class="tabular-nums">$0.00</strong></div>
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs space-y-1 text-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700 block mb-1.5">Collected by Mode</span>
+          <div class="flex justify-between"><span class="font-semibold text-purple-800">Zelle:</span><strong id="incModeZelle" class="tabular-nums">$0.00</strong></div>
+          <div class="flex justify-between"><span class="font-semibold text-blue-800">Credit Card:</span><strong id="incModeCard" class="tabular-nums">$0.00</strong></div>
+          <div class="flex justify-between"><span class="font-semibold text-emerald-800">Cash:</span><strong id="incModeCash" class="tabular-nums">$0.00</strong></div>
         </div>
       </div>
 
       <section class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
-        <div class="px-5 py-4 bg-cream-100/80 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="px-5 py-4 bg-cream-100/70 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-serif text-xl font-bold text-cocoa-900">Cash Income Ledger &amp; Customer Invoices</h2>
-            <p class="text-xs text-cocoa-700/80">Click <strong>Collect Balance</strong> at pickup or <strong>Invoice</strong> to print/save PDF with PayPal toggle.</p>
+            <h2 class="font-serif text-xl font-bold text-cocoa-900">Cash Income, Pickup Balances &amp; Official Invoices</h2>
+            <p class="text-xs text-cocoa-700/80">Synced directly with <strong>Cakeflakes_Orders</strong> (Cols K–N). Click <strong>Collect</strong> at pickup or <strong>Invoice</strong> to print/save PDF.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <select id="incomeStatusFilter" onchange="renderIncomeTab()" class="px-3 py-2 text-xs font-semibold bg-white border border-cream-300 rounded-xl">
-              <option value="ALL">All Statuses</option>
-              <option value="DUE">Balance Due</option>
-              <option value="PAID">Paid in Full</option>
-            </select>
-            <button onclick="openNewOrderModal()" class="px-3.5 py-2 rounded-xl bg-berry-700 text-white text-xs font-semibold">+ Log Order</button>
-          </div>
+          <button onclick="openNewOrderModal()" class="px-3.5 py-2 rounded-xl bg-berry-700 text-white text-xs font-semibold">+ Log Order &amp; Invoice</button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-cream-50 border-b border-cream-200 text-[11px] font-bold uppercase tracking-wider text-cocoa-700">
-                <th class="py-3 px-3.5">Invoice #</th>
+                <th class="py-3 px-3.5">Order ID</th>
                 <th class="py-3 px-3.5">Pickup Date</th>
                 <th class="py-3 px-3.5">Customer &amp; Cake</th>
                 <th class="py-3 px-3.5 text-right">Total</th>
                 <th class="py-3 px-3.5 text-right">Advance</th>
                 <th class="py-3 px-3.5">Adv. Mode</th>
+                <th class="py-3 px-3.5 text-right">Final Paid</th>
                 <th class="py-3 px-3.5 text-right">Balance Due</th>
                 <th class="py-3 px-3.5">Status</th>
-                <th class="py-3 px-3.5 text-right">Invoice &amp; Collect</th>
+                <th class="py-3 px-3.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody id="incomeTableBody" class="divide-y divide-cream-200 text-sm"></tbody>
@@ -487,243 +471,242 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: EXPENSES TRACKER (MULTI-ACCOUNT + AMAZON NET ORDERS 2026)      -->
+    <!-- TAB 3: EXPENSES TRACKER (MULTI-ACCOUNT + AMAZON NET ORDERS)           -->
     <!-- ===================================================================== -->
     <div id="tabPanel-expenses" class="hidden space-y-6">
-      <!-- Top KPI Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-cocoa-700">Deductible Business Spend</span>
-          <div id="expKpiTotal" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">$0.00</div>
-          <p id="expKpiCount" class="text-[11px] text-cocoa-700/75 mt-0.5">0 business entries</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Total Business Expenses</span>
+          <div id="expKpiTotal" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-cocoa-700/75 mt-1">Chase Card + Amazon Net + Bank</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border-l-4 border-l-amber-500 border border-cream-200 shadow-xs">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Amazon Net Orders 2026</span>
-          <div id="expKpiAmazon" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">$3,966.00</div>
-          <p id="expKpiAmazonSub" class="text-[11px] text-cocoa-700/75 mt-0.5">$5,169.68 − $1,203.68 refunds</p>
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 border-l-4 border-l-blue-600 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Chase Credit Card (4052)</span>
+          <div id="expKpiChaseCard" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-cocoa-700/75 mt-1">Business supply charges</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border-l-4 border-l-berry-600 border border-cream-200 shadow-xs">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-berry-900">Chase Credit Card (4052)</span>
-          <div id="expKpiChaseCard" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">$0.00</div>
-          <p id="expKpiChaseCardSub" class="text-[11px] text-cocoa-700/75 mt-0.5">Amazon &amp; autopay excluded</p>
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 border-l-4 border-l-amber-500 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Amazon Net Orders 2026</span>
+          <div id="expKpiAmazon" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-cocoa-700/75 mt-1">Net of returns &amp; refunds</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border-l-4 border-l-blue-600 border border-cream-200 shadow-xs">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900">Chase Debit + US Prime</span>
-          <div id="expKpiDebitPrime" class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">$0.00</div>
-          <p id="expKpiDebitPrimeSub" class="text-[11px] text-cocoa-700/75 mt-0.5">Bank outflows &amp; US Prime</p>
-        </div>
-        <div class="col-span-2 lg:col-span-1 bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200 shadow-xs">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Net Cash Position</span>
-          <div id="expKpiNetCash" class="text-2xl font-bold text-emerald-900 mt-1 tabular-nums">$0.00</div>
-          <p class="text-[11px] text-emerald-800/80 mt-0.5">Collected − Business Spend</p>
+        <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Net Cash Position</span>
+          <div id="expKpiNetCash" class="text-2xl sm:text-3xl font-bold text-emerald-900 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-emerald-800/80 mt-1">Collected Income − Business Exp.</p>
         </div>
       </div>
 
-      <!-- Multi-Source Account Sync & CSV Import Bar -->
-      <section class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-berry-700">4-Account Expense Architecture</span>
-          <h2 class="font-serif text-lg font-bold text-cocoa-900">Chase Debit • Chase Credit Card (4052) • Amazon Net Orders 2026 • US Prime</h2>
-          <p class="text-xs text-cocoa-700/80">Personal items are flagged and excluded from business deductions by default (toggle any row anytime).</p>
+      <!-- Quick Expense Entry + Amazon Connection -->
+      <section class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-100 pb-3">
+          <div>
+            <h2 class="font-serif text-lg font-bold text-cocoa-900">Log Expense or Sync Amazon Net Orders 2026</h2>
+            <p class="text-xs text-cocoa-700/80">Track ingredients, edible printing, packaging, and equipment across accounts.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openAmazonModal()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold">
+              <i class="fa-brands fa-amazon mr-1"></i> Connect Amazon Sheet
+            </button>
+            <button onclick="refreshAmazonNetSheet(false)" class="px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-800 border border-cream-300 text-xs font-semibold">
+              <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Amazon
+            </button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openAmazonModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-xs">
-            <i class="fa-brands fa-amazon"></i>
-            <span id="amazonSyncBtnLabel">Connect Amazon Sheet</span>
-          </button>
-          <button onclick="refreshAmazonNetSheet(false)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs">
-            <i id="refreshAmazonIcon" class="fa-solid fa-arrows-rotate"></i>
-            <span>Refresh Amazon</span>
-          </button>
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-900 border border-cream-300 text-xs font-semibold cursor-pointer">
-            <i class="fa-solid fa-file-csv"></i>
-            <span>Upload Card CSV</span>
-            <input type="file" accept=".csv" onchange="handleExpenseCsvUpload(event)" class="hidden" />
-          </label>
-          <button onclick="exportExpensesCsv()" class="px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-cocoa-900 border border-cream-300 text-xs font-semibold">
-            <i class="fa-solid fa-download mr-1"></i> Export CSV
-          </button>
-        </div>
+
+        <form onsubmit="addQuickExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <input type="date" id="quickExpDate" required class="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-xl" />
+          <select id="quickExpAccount" class="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-xl">
+            <option value="Chase Credit Card (4052)">Chase Credit Card (4052)</option>
+            <option value="Chase Business Checking">Chase Business Checking</option>
+            <option value="Amazon Net Orders 2026">Amazon Net Orders 2026</option>
+            <option value="Cash / Out of Pocket">Cash / Out of Pocket</option>
+          </select>
+          <input type="text" id="quickExpMerchant" required placeholder="Merchant (e.g., Dawn's, Costco)" class="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-xl" />
+          <input type="text" id="quickExpCategory" required placeholder="Category (e.g., Ingredients)" value="Baking Supplies" class="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-xl" />
+          <input type="number" step="0.01" id="quickExpAmount" required placeholder="Amount ($)" class="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded-xl" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-berry-700 hover:bg-berry-800 text-white text-xs font-semibold">+ Add Expense</button>
+        </form>
       </section>
 
-      <!-- Account Filter Pills + Search -->
-      <section class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div id="accountFilterPills" class="flex flex-wrap items-center gap-1.5"></div>
-        <input type="text" id="expenseSearchInput" oninput="renderExpensesTab()" placeholder="Search merchant, item, card..." class="px-3.5 py-2 text-xs sm:text-sm bg-cream-50 border border-cream-300 rounded-xl w-64" />
-      </section>
-
-      <!-- Expenses Table -->
       <section class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
+        <div class="px-5 py-4 bg-cream-100/70 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif text-xl font-bold text-cocoa-900">Consolidated Business &amp; Amazon Expense Ledger</h2>
+          <select id="expAccountFilter" onchange="renderExpensesTab()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-cream-300 rounded-xl">
+            <option value="ALL">All Accounts</option>
+            <option value="Chase Credit Card (4052)">Chase Credit Card (4052)</option>
+            <option value="Amazon Net Orders 2026">Amazon Net Orders 2026</option>
+            <option value="Chase Business Checking">Chase Business Checking</option>
+          </select>
+        </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-cream-50 border-b border-cream-200 text-[11px] font-bold uppercase tracking-wider text-cocoa-700">
-                <th class="py-3 px-3.5">Date</th>
-                <th class="py-3 px-3.5">Account / Card</th>
-                <th class="py-3 px-3.5">Merchant / Item</th>
-                <th class="py-3 px-3.5">Category</th>
-                <th class="py-3 px-3.5 text-right">Net Amount</th>
-                <th class="py-3 px-3.5">Tax Tag</th>
-                <th class="py-3 px-3.5 text-right">Action</th>
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Account</th>
+                <th class="py-3 px-4">Merchant / Item</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Type</th>
+                <th class="py-3 px-4 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody id="expensesTableBody" class="divide-y divide-cream-200 text-sm"></tbody>
+            <tbody id="expensesTableBody" class="divide-y divide-cream-200"></tbody>
           </table>
         </div>
       </section>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: WEBSITE TRAFFIC, LEADS & HISTORICAL BENCHMARKS                 -->
+    <!-- TAB 4: MONTHLY ANALYTICS, ROLLUPS & TRAFFIC BENCHMARKS                -->
     <!-- ===================================================================== -->
     <div id="tabPanel-traffic" class="hidden space-y-6">
+      <!-- Top KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">YTD Orders (<span id="rollupYearLabelKpi">2026</span>)</span>
+          <div id="rollupKpiOrders" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">0</div>
+          <p id="rollupKpiOrdersSub" class="text-xs text-cocoa-700/75 mt-1">Across all 12 months</p>
+        </div>
+        <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">YTD Cash Collected</span>
+          <div id="rollupKpiCollected" class="text-2xl sm:text-3xl font-bold text-emerald-900 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-emerald-800/80 mt-1">Advances + Final Balances</p>
+        </div>
+        <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Pending to Collect</span>
+          <div id="rollupKpiPending" class="text-2xl sm:text-3xl font-bold text-amber-900 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-amber-800/80 mt-1">Remaining pickup balances</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">YTD Business Expenses</span>
+          <div id="rollupKpiExpenses" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-2 tabular-nums">$0.00</div>
+          <p id="rollupKpiNetSub" class="text-xs text-cocoa-700/75 mt-1">Net Cash: $0.00</p>
+        </div>
+      </div>
+
+      <!-- Monthly Orders, Cash Collected, Pending & Expenses Graph -->
+      <section class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-cream-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-berry-700">Visual Performance Trend</span>
+            <h2 class="font-serif text-xl font-bold text-cocoa-900">Monthly Orders, Cash Collected, Pending &amp; Expenses</h2>
+            <p class="text-xs text-cocoa-700/80">Hover or tap any month column to inspect exact monthly figures.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-600"></span> Cash Collected</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span> Pending Due</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500"></span> Expenses</span>
+            </div>
+            <select id="rollupYearSelect" onchange="setRollupYear(parseInt(this.value, 10))" class="px-3 py-1.5 text-xs font-bold bg-cream-50 border border-cream-300 rounded-xl">
+              <option value="2026" selected>2026 Calendar Year</option>
+              <option value="2027">2027 Calendar Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="monthlyAnalyticsChart" class="pt-4 pb-2 overflow-x-auto"></div>
+      </section>
+
+      <!-- Monthly + Quarterly Rollup Table (Jan-Dec + Q1-Q4 Subtotals) -->
+      <section class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
+        <div class="px-5 py-4 bg-cream-100/80 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-cocoa-900">Monthly &amp; Quarterly Financial Rollup Ledger</h2>
+            <p class="text-xs text-cocoa-700/80">Consolidates monthly orders, collected cash, pending balances, and multi-account expenses with Q1–Q4 subtotals.</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-cream-300 text-cocoa-800">
+            Auto-grouped by Month &amp; Quarter
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-cream-50 border-b border-cream-200 text-[11px] font-bold uppercase tracking-wider text-cocoa-700">
+                <th class="py-3 px-4">Month / Quarter</th>
+                <th class="py-3 px-4 text-right">Orders</th>
+                <th class="py-3 px-4 text-right">Contracted Sales</th>
+                <th class="py-3 px-4 text-right">Cash Collected</th>
+                <th class="py-3 px-4 text-right">Pending Due</th>
+                <th class="py-3 px-4 text-right">Business Expenses</th>
+                <th class="py-3 px-4 text-right">Net Cash Flow</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyQuarterlyRollupBody" class="divide-y divide-cream-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Website & Historical Benchmark Strip -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
           <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Monthly Visitors</span>
-          <div class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">1,480</div>
-          <p class="text-xs text-emerald-700 font-semibold mt-1">+24% vs prior 30 days</p>
+          <div class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">1,480</div>
+          <p class="text-xs text-emerald-700 font-semibold mt-0.5">+24% vs prior 30 days</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
           <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Instagram Referrals (@Cake_flakes)</span>
-          <div class="text-2xl sm:text-3xl font-bold text-berry-700 mt-2 tabular-nums">54%</div>
-          <p class="text-xs text-cocoa-700/75 mt-1">Top conversion channel</p>
+          <div class="text-2xl font-bold text-berry-700 mt-1 tabular-nums">54%</div>
+          <p class="text-xs text-cocoa-700/75 mt-0.5">Top conversion channel</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
           <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Quote Inquiries (30d)</span>
-          <div class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">38</div>
-          <p class="text-xs text-cocoa-700/75 mt-1">68% quote-to-deposit rate</p>
+          <div class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">38</div>
+          <p class="text-xs text-cocoa-700/75 mt-0.5">68% quote-to-deposit rate</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
           <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Historical Benchmark (Q3 '25–Q4 '26)</span>
-          <div class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">$26,813</div>
-          <p class="text-xs text-cocoa-700/75 mt-1">163 total orders logged</p>
+          <div class="text-2xl font-bold text-cocoa-900 mt-1 tabular-nums">$26,813</div>
+          <p class="text-xs text-cocoa-700/75 mt-0.5">163 total orders logged</p>
         </div>
       </div>
-
-      <section class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs">
-        <h2 class="font-serif text-xl font-bold text-cocoa-900 mb-3">Cakeflakes Quarterly Sales &amp; Order Volume History</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-cream-50 border-b border-cream-200 text-xs font-bold uppercase text-cocoa-700">
-                <th class="py-2.5 px-3.5">Quarter</th>
-                <th class="py-2.5 px-3.5 text-right">Orders</th>
-                <th class="py-2.5 px-3.5 text-right">Gross Revenue</th>
-                <th class="py-2.5 px-3.5 text-right">Avg Order Value</th>
-                <th class="py-2.5 px-3.5">Top Performing Style</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-cream-200">
-              <tr><td class="py-2.5 px-3.5 font-semibold">Q3 2025</td><td class="py-2.5 px-3.5 text-right">14</td><td class="py-2.5 px-3.5 text-right font-bold">$1,790.00</td><td class="py-2.5 px-3.5 text-right">$127.86</td><td class="py-2.5 px-3.5">Eggless Rasmalai &amp; Custom Birthday</td></tr>
-              <tr><td class="py-2.5 px-3.5 font-semibold">Q4 2025</td><td class="py-2.5 px-3.5 text-right">34</td><td class="py-2.5 px-3.5 text-right font-bold">$5,039.00</td><td class="py-2.5 px-3.5 text-right">$148.21</td><td class="py-2.5 px-3.5">Holiday Tiered &amp; Diwali Gold Leaf</td></tr>
-              <tr><td class="py-2.5 px-3.5 font-semibold">Q1 2026</td><td class="py-2.5 px-3.5 text-right">29</td><td class="py-2.5 px-3.5 text-right font-bold">$4,620.00</td><td class="py-2.5 px-3.5 text-right">$159.31</td><td class="py-2.5 px-3.5">Lambeth Vintage Heart Cakes</td></tr>
-              <tr><td class="py-2.5 px-3.5 font-semibold">Q2 2026</td><td class="py-2.5 px-3.5 text-right">36</td><td class="py-2.5 px-3.5 text-right font-bold">$6,180.00</td><td class="py-2.5 px-3.5 text-right">$171.67</td><td class="py-2.5 px-3.5">Graduation &amp; 1st Birthday Fondant</td></tr>
-              <tr><td class="py-2.5 px-3.5 font-semibold">Q3 2026</td><td class="py-2.5 px-3.5 text-right">31</td><td class="py-2.5 px-3.5 text-right font-bold">$5,410.00</td><td class="py-2.5 px-3.5 text-right">$174.52</td><td class="py-2.5 px-3.5">Wedding &amp; Engagement Multi-Tier</td></tr>
-              <tr class="bg-cream-50/70"><td class="py-2.5 px-3.5 font-bold">Q4 2026 (YTD)</td><td class="py-2.5 px-3.5 text-right font-bold">19</td><td class="py-2.5 px-3.5 text-right font-bold text-berry-700">$3,774.00</td><td class="py-2.5 px-3.5 text-right">$198.63</td><td class="py-2.5 px-3.5">Christmas Cakes &amp; Holiday Orders</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: CHASE BANK RECONCILIATION & CROSS-CHECK                        -->
+    <!-- TAB 5: FINANCIAL & CHASE BANK RECONCILIATION                          -->
     <!-- ===================================================================== -->
     <div id="tabPanel-reconcile" class="hidden space-y-6">
-      <section class="bg-white rounded-2xl p-5 border border-cream-200 shadow-xs space-y-5">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Bank Deposits Logged</span>
+          <div id="recKpiDeposits" class="text-2xl sm:text-3xl font-bold text-emerald-800 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-cocoa-700/75 mt-1">Zelle &amp; Cash credits in Chase</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Bank Debits / Outflows</span>
+          <div id="recKpiDebits" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-2 tabular-nums">$0.00</div>
+          <p class="text-xs text-cocoa-700/75 mt-1">Card payments &amp; supply debits</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-cocoa-700">Unmatched / Variance Check</span>
+          <div id="recKpiNetBank" class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-2 tabular-nums">$0.00</div>
+          <p id="recKpiStatusNote" class="text-xs text-cocoa-700/75 mt-1">Connect Chase Bank Sheet to sync</p>
+        </div>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden">
+        <div class="px-5 py-4 bg-cream-100/70 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-berry-700">Separate Read-Only Sheet Connection (Orders Page Untouched)</span>
-            <h2 class="font-serif text-2xl font-bold text-cocoa-900 mt-0.5">Chase Bank Reconciliation &amp; All Transactions Sync</h2>
-            <p class="text-xs text-cocoa-700/80">Connect your <strong>Bank reconcilation</strong> Google Sheet (<code class="bg-cream-100 px-1 rounded">All Transactions</code> Cols A–J, Row 5+) or upload a CSV export.</p>
+            <h2 class="font-serif text-xl font-bold text-cocoa-900">Chase Bank Statement &amp; Ledger Reconciliation</h2>
+            <p class="text-xs text-cocoa-700/80">Compare Chase Bank transactions against Cakeflakes order deposits and expenses.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openBankModal()" class="inline-flex items-center gap-2 bg-berry-700 hover:bg-berry-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs">
-              <i class="fa-solid fa-building-columns"></i>
-              <span id="bankConnectBtnLabel">Connect Bank Sheet</span>
-            </button>
-            <button onclick="refreshBankReconcileSheet(false)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs">
-              <i id="refreshBankIcon" class="fa-solid fa-arrows-rotate"></i>
-              <span>Refresh Bank Sheet</span>
-            </button>
-            <label class="inline-flex items-center gap-1.5 bg-cream-100 hover:bg-cream-200 text-cocoa-900 border border-cream-300 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl cursor-pointer">
-              <i class="fa-solid fa-file-arrow-up"></i>
-              <span>Upload Bank CSV</span>
-              <input type="file" accept=".csv" onchange="handleBankCsvUpload(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <!-- Two Cross-Check Panels -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Deposits Cross-Check -->
-          <div class="rounded-2xl p-4 border border-cream-200 bg-cream-50/50 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-serif text-lg font-bold text-cocoa-900">Booked Order Revenue vs. Chase Bank Deposits</h3>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">Cross-Check Live</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="bg-white p-3 rounded-xl border border-cream-200">
-                <span class="text-[11px] text-cocoa-700">Total Booked Orders</span>
-                <div id="recBookedOrders" class="text-lg font-bold text-cocoa-900 mt-0.5 tabular-nums">$26,813.00</div>
-              </div>
-              <div class="bg-white p-3 rounded-xl border border-cream-200">
-                <span class="text-[11px] text-cocoa-700">Chase Deposits</span>
-                <div id="recBankDeposits" class="text-lg font-bold text-emerald-800 mt-0.5 tabular-nums">$0.00</div>
-              </div>
-              <div class="bg-white p-3 rounded-xl border border-cream-200">
-                <span class="text-[11px] text-cocoa-700">Bank − Booked Diff</span>
-                <div id="recDepositDiff" class="text-lg font-bold text-cocoa-900 mt-0.5 tabular-nums">$0.00</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Withdrawals Cross-Check -->
-          <div class="rounded-2xl p-4 border border-cream-200 bg-cream-50/50 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-serif text-lg font-bold text-cocoa-900">Logged Supply Spend vs. Chase Bank Withdrawals</h3>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cream-200 text-cocoa-800">Outflow Check</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="bg-white p-3 rounded-xl border border-cream-200">
-                <span class="text-[11px] text-cocoa-700">Tab 3 Net Spend</span>
-                <div id="recTab3Spend" class="text-lg font-bold text-cocoa-900 mt-0.5 tabular-nums">$0.00</div>
-              </div>
-              <div class="bg-white p-3 rounded-xl border border-cream-200">
-                <span class="text-[11px] text-cocoa-700">Chase Withdrawals</span>
-                <div id="recBankWithdrawals" class="text-lg font-bold text-rose-700 mt-0.5 tabular-nums">$0.00</div>
-              </div>
-              <div class="bg-white p-3 rounded-xl border border-cream-200">
-                <span class="text-[11px] text-cocoa-700">Net Outflow Diff</span>
-                <div id="recOutflowDiff" class="text-lg font-bold text-amber-800 mt-0.5 tabular-nums">$0.00</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filter & Ledger -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cream-200">
           <div class="flex items-center gap-2">
-            <select id="bankTypeFilter" onchange="renderReconcileTab()" class="px-3 py-2 text-xs font-semibold bg-cream-50 border border-cream-300 rounded-xl">
-              <option value="ALL">Deposits &amp; Withdrawals</option>
-              <option value="DEPOSIT">Deposits Only</option>
-              <option value="WITHDRAWAL">Withdrawals Only</option>
-            </select>
+            <button onclick="openBankModal()" class="px-3.5 py-2 rounded-xl bg-berry-700 text-white text-xs font-semibold">Connect Bank Sheet</button>
+            <button onclick="refreshBankReconcileSheet(false)" class="px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-xs font-semibold">Refresh Bank</button>
           </div>
-          <input type="text" id="bankSearchInput" oninput="renderReconcileTab()" placeholder="Search Party, Merchant, Category..." class="px-3.5 py-2 text-xs bg-cream-50 border border-cream-300 rounded-xl w-64" />
         </div>
-
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-cream-50 border-b border-cream-200 text-[11px] font-bold uppercase tracking-wider text-cocoa-700">
-                <th class="py-2.5 px-3">Date</th>
-                <th class="py-2.5 px-3">Description / Party</th>
-                <th class="py-2.5 px-3">Category</th>
-                <th class="py-2.5 px-3 text-right">Amount</th>
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Description</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody id="bankTransactionsBody" class="divide-y divide-cream-200"></tbody>
+            <tbody id="reconcileTableBody" class="divide-y divide-cream-200"></tbody>
           </table>
         </div>
       </section>
@@ -732,7 +715,7 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 1: ADD / EDIT CUSTOMER ORDER (INCLUDES CHRISTMAS CAKE PRESETS)    -->
+  <!-- MODAL 1: NEW / EDIT CAKE ORDER (WITH CHRISTMAS CAKE PRESETS)            -->
   <!-- ======================================================================= -->
   <div id="orderModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa-900/55 backdrop-blur-xs p-4 overflow-y-auto no-print">
     <div class="bg-white rounded-3xl max-w-2xl w-full border border-cream-200 shadow-2xl overflow-hidden my-auto">
@@ -741,124 +724,110 @@
           <span id="orderModalSub" class="text-[11px] font-bold uppercase tracking-wider text-berry-700">New Cakeflakes Order</span>
           <h3 id="orderModalTitle" class="font-serif text-xl font-bold text-cocoa-900">Log Order &amp; Advance Deposit</h3>
         </div>
-        <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-white hover:bg-cream-200 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-white hover:bg-cream-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <form onsubmit="saveOrderModal(event)" class="p-6 space-y-4">
+      <form onsubmit="saveOrderModal(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="formOrderId" />
 
-        <!-- 5-Phase Selector -->
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-cocoa-700 mb-1.5">Production Phase</label>
-          <div id="modalPhaseButtons" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
-          <input type="hidden" id="formOrderPhase" value="Order Received" />
-        </div>
-
-        <!-- Customer, Phone & Pickup Date -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="formCustomerName" class="block text-xs font-semibold text-cocoa-800 mb-1">Customer Name *</label>
-            <input type="text" id="formCustomerName" required placeholder="e.g., Priya Nair" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
-          </div>
-          <div>
-            <label for="formCustomerPhone" class="block text-xs font-semibold text-cocoa-800 mb-1">Phone</label>
-            <input type="text" id="formCustomerPhone" placeholder="(425) 555-0192" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
             <label for="formPickupDate" class="block text-xs font-semibold text-cocoa-800 mb-1">Pickup Date *</label>
-            <input type="date" id="formPickupDate" required class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+            <input type="date" id="formPickupDate" required onchange="handlePickupDateChange()" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="formCustomerName" class="block text-xs font-semibold text-cocoa-800 mb-1">Customer Name *</label>
+            <input type="text" id="formCustomerName" required placeholder="e.g., Priya Sharma" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="formCustomerPhone" class="block text-xs font-semibold text-cocoa-800 mb-1">Phone Number</label>
+            <input type="tel" id="formCustomerPhone" placeholder="+1 425-555-0192" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
           </div>
         </div>
 
-        <!-- Event Type (with Christmas Cake 1 Kg & 1/2 Kg Auto-Fill) + Tiers -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
-            <label for="formEventType" class="block text-xs font-semibold text-cocoa-800 mb-1">Event Type *</label>
-            <select id="formEventType" onchange="handleEventTypeChange()" class="w-full px-3.5 py-2 text-sm font-semibold bg-cream-50 border border-cream-300 rounded-xl">
+            <label for="formEventType" class="block text-xs font-semibold text-cocoa-800 mb-1">Event / Cake Type</label>
+            <select id="formEventType" onchange="handleEventTypeChange()" class="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl font-medium">
               <option value="Birthday">Birthday</option>
-              <option value="Christmas Cake 1 Kg">Christmas Cake 1 Kg ($50 • Mixed Fruits)</option>
-              <option value="Christmas Cake 1/2 Kg">Christmas Cake 1/2 Kg ($30 • Mixed Fruits)</option>
-              <option value="Wedding">Wedding</option>
-              <option value="Engagement">Engagement</option>
-              <option value="Baby Shower">Baby Shower</option>
-              <option value="Anniversary">Anniversary</option>
-              <option value="Graduation">Graduation</option>
-              <option value="Special Occasion">Special Occasion</option>
-              <option value="Cupcakes / Treats">Cupcakes / Treats</option>
+              <option value="Christmas Cake 1 Kg">Christmas Cake 1 Kg ($50)</option>
+              <option value="Christmas Cake 1/2 Kg">Christmas Cake 1/2 Kg ($30)</option>
+              <option value="Wedding / Engagement">Wedding / Engagement</option>
+              <option value="Baby Shower / 1st Birthday">Baby Shower / 1st Birthday</option>
+              <option value="Anniversary / Custom">Anniversary / Custom</option>
             </select>
           </div>
           <div>
             <label for="formTiers" class="block text-xs font-semibold text-cocoa-800 mb-1">Tiers / Weight</label>
-            <select id="formTiers" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl">
-              <option value="1 Tier">1 Tier</option>
-              <option value="2 Tiers">2 Tiers</option>
-              <option value="3 Tiers">3 Tiers</option>
-              <option value="1 Kg">1 Kg</option>
-              <option value="1/2 Kg">1/2 Kg</option>
-              <option value="Sheet Cake">Sheet Cake</option>
-              <option value="Cupcakes">Cupcakes</option>
+            <input type="text" id="formTiers" value="1 Tier" placeholder="1 Tier / 2 Tier / 1 Kg" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="formPhase" class="block text-xs font-semibold text-cocoa-800 mb-1">Production Phase</label>
+            <select id="formPhase" class="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl">
+              <option value="Order Received">1. Order Received</option>
+              <option value="Baking Finished">2. Baking Finished</option>
+              <option value="Designing Phase">3. Designing Phase</option>
+              <option value="Ready for Pickup">4. Ready for Pickup</option>
+              <option value="Finally Delivered / Completed">5. Finally Delivered / Completed</option>
             </select>
           </div>
         </div>
 
-        <!-- Theme Title & Tier Specs -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="formThemeTitle" class="block text-xs font-semibold text-cocoa-800 mb-1">Cake Theme / Title *</label>
-            <input type="text" id="formThemeTitle" required placeholder="e.g., Vintage Lambeth Heart Cake" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+            <label for="formThemeTitle" class="block text-xs font-semibold text-cocoa-800 mb-1">Cake Theme / Flavor Title *</label>
+            <input type="text" id="formThemeTitle" required placeholder="e.g., Rasmalai Pistachio Rose 2-Tier" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
           </div>
           <div id="tierSpecsWrapper">
-            <label for="formTierSpecs" class="block text-xs font-semibold text-cocoa-800 mb-1">Tier Sizes &amp; Flavors</label>
-            <input type="text" id="formTierSpecs" placeholder="e.g., 8-in Rasmalai + 6-in Mango" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+            <label for="formTierSpecs" class="block text-xs font-semibold text-cocoa-800 mb-1">Tier Sizes &amp; Filling Specs</label>
+            <input type="text" id="formTierSpecs" placeholder="8-inch + 6-inch Eggless Vanilla" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
           </div>
         </div>
 
-        <!-- Frosting / Palette & Notes -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="formFrostingColors" class="block text-xs font-semibold text-cocoa-800 mb-1">Frosting / Filling / Colors</label>
-            <input type="text" id="formFrostingColors" placeholder="e.g., Whipped Cream, Blush & Gold" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+            <label for="formFrostingColors" class="block text-xs font-semibold text-cocoa-800 mb-1">Frosting &amp; Palette</label>
+            <input type="text" id="formFrostingColors" placeholder="Blush Pink, Ivory & Gold Leaf" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
           </div>
           <div>
-            <label for="formNotes" class="block text-xs font-semibold text-cocoa-800 mb-1">Special Notes</label>
-            <input type="text" id="formNotes" placeholder="Eggless, topper, pickup time..." class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
+            <label for="formNotes" class="block text-xs font-semibold text-cocoa-800 mb-1">Message on Cake / Allergies</label>
+            <input type="text" id="formNotes" placeholder="Happy 1st Birthday Aarav!" class="w-full px-3.5 py-2 text-sm bg-cream-50 border border-cream-300 rounded-xl" />
           </div>
         </div>
 
-        <!-- Pricing & Advance Deposit -->
-        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div>
-            <label for="formTotalPrice" class="block text-xs font-semibold text-cocoa-800 mb-1">Total Price ($) *</label>
-            <input type="number" step="0.01" min="0" id="formTotalPrice" required oninput="recalcModalBalance()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-cream-300 rounded-xl" />
+            <label for="formTotalPrice" class="block text-[11px] font-bold uppercase text-cocoa-800 mb-1">Total ($)</label>
+            <input type="number" step="0.01" id="formTotalPrice" required placeholder="150" oninput="recalcModalBalance()" class="w-full px-3 py-2 text-sm font-bold bg-white border border-cream-300 rounded-xl" />
           </div>
           <div>
-            <label for="formAdvancePaid" class="block text-xs font-semibold text-cocoa-800 mb-1">Advance Paid ($)</label>
-            <input type="number" step="0.01" min="0" id="formAdvancePaid" value="0" oninput="recalcModalBalance()" class="w-full px-3 py-2 text-sm font-semibold bg-white border border-cream-300 rounded-xl" />
+            <label for="formAdvancePaid" class="block text-[11px] font-bold uppercase text-cocoa-800 mb-1">Advance ($)</label>
+            <input type="number" step="0.01" id="formAdvancePaid" value="50" oninput="recalcModalBalance()" class="w-full px-3 py-2 text-sm font-semibold bg-white border border-cream-300 rounded-xl" />
           </div>
           <div>
-            <label for="formAdvanceMode" class="block text-xs font-semibold text-cocoa-800 mb-1">Advance Mode</label>
-            <select id="formAdvanceMode" class="w-full px-3 py-2 text-sm bg-white border border-cream-300 rounded-xl">
+            <label for="formAdvanceMode" class="block text-[11px] font-bold uppercase text-cocoa-800 mb-1">Adv. Mode</label>
+            <select id="formAdvanceMode" class="w-full px-2.5 py-2 text-xs font-semibold bg-white border border-cream-300 rounded-xl">
               <option value="Zelle">Zelle</option>
-              <option value="Cash">Cash</option>
               <option value="Credit Card">Credit Card</option>
+              <option value="Cash">Cash</option>
               <option value="PayPal">PayPal</option>
             </select>
           </div>
-          <div class="bg-white px-3 py-2 rounded-xl border border-amber-200 flex flex-col justify-center">
+          <div>
+            <label for="formFinalPaid" class="block text-[11px] font-bold uppercase text-cocoa-800 mb-1">Final Paid ($)</label>
+            <input type="number" step="0.01" id="formFinalPaid" value="0" oninput="recalcModalBalance()" class="w-full px-3 py-2 text-sm font-semibold bg-white border border-cream-300 rounded-xl" />
+          </div>
+          <div class="flex flex-col justify-center bg-white px-3 py-1.5 rounded-xl border border-amber-200">
             <span class="text-[10px] font-bold uppercase text-amber-800">Balance Due</span>
-            <span id="modalBalancePreview" class="text-base font-bold text-amber-900 tabular-nums">$0.00</span>
+            <span id="formBalancePreview" class="text-sm font-bold text-amber-900 tabular-nums">$0.00</span>
           </div>
         </div>
 
         <div class="flex items-center justify-between pt-2 border-t border-cream-200">
-          <button type="button" id="deleteOrderModalBtn" onclick="deleteEditingOrder()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50">
-            <i class="fa-regular fa-trash-can mr-1"></i> Delete Order
-          </button>
+          <button type="button" id="deleteOrderBtn" onclick="deleteCurrentOrder()" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Delete Order</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeOrderModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cocoa-700 hover:bg-cream-100">Cancel</button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-berry-700 hover:bg-berry-800 text-white shadow-xs">Save &amp; Sync Order</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-berry-700 hover:bg-berry-800 text-white text-xs sm:text-sm font-semibold shadow-sm">Save &amp; Sync Order</button>
           </div>
         </div>
       </form>
@@ -871,28 +840,22 @@
   <div id="collectModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-cocoa-900/55 backdrop-blur-xs p-4 no-print">
     <div class="bg-white rounded-3xl max-w-md w-full border border-cream-200 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between">
-        <div>
-          <span class="text-[11px] font-bold uppercase text-emerald-800">Pickup Settlement</span>
-          <h3 id="collectTitle" class="font-serif text-xl font-bold text-cocoa-900">Collect Balance</h3>
-        </div>
+        <h3 id="collectModalTitle" class="font-serif text-xl font-bold text-cocoa-900">Collect Pickup Balance</h3>
         <button onclick="closeCollectModal()" class="w-8 h-8 rounded-full bg-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-6 space-y-4">
         <input type="hidden" id="collectOrderId" />
-        <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 flex justify-between items-center">
+        <div class="bg-cream-50 p-4 rounded-2xl border border-cream-200 flex items-center justify-between">
           <div>
-            <p id="collectCustName" class="font-bold text-cocoa-900"></p>
-            <p id="collectCakeName" class="text-xs text-cocoa-700"></p>
+            <p id="collectCustomerInfo" class="font-bold text-cocoa-900"></p>
+            <p id="collectThemeInfo" class="text-xs text-cocoa-700"></p>
           </div>
-          <div class="text-right">
-            <span class="text-[10px] font-bold uppercase text-amber-800 block">Balance Due</span>
-            <span id="collectDueAmt" class="text-xl font-bold text-emerald-800 tabular-nums">$0.00</span>
-          </div>
+          <span id="collectBalanceAmt" class="text-xl font-bold text-emerald-800 tabular-nums">$0.00</span>
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="confirmCollectBalance('Zelle')" class="p-3 rounded-xl border border-purple-300 bg-purple-50 hover:bg-purple-600 hover:text-white font-bold text-xs transition">Zelle</button>
-          <button onclick="confirmCollectBalance('Cash')" class="p-3 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-600 hover:text-white font-bold text-xs transition">Cash</button>
-          <button onclick="confirmCollectBalance('Credit Card')" class="p-3 rounded-xl border border-blue-300 bg-blue-50 hover:bg-blue-600 hover:text-white font-bold text-xs transition">Credit Card</button>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="confirmPickupCollection('Cash')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 font-bold text-xs">Cash</button>
+          <button type="button" onclick="confirmPickupCollection('Credit Card')" class="p-3 rounded-2xl bg-blue-50 hover:bg-blue-600 hover:text-white border border-blue-200 font-bold text-xs">Credit Card</button>
+          <button type="button" onclick="confirmPickupCollection('Zelle')" class="p-3 rounded-2xl bg-purple-50 hover:bg-purple-600 hover:text-white border border-purple-200 font-bold text-xs">Zelle</button>
         </div>
       </div>
     </div>
@@ -916,13 +879,13 @@
       <div id="printableInvoiceArea" class="p-8 bg-white text-cocoa-900 space-y-6">
         <div class="flex justify-between items-start border-b-2 border-cream-200 pb-5">
           <div>
-            <h2 class="font-serif text-2xl font-bold">CAKEFLAKES LLC</h2>
-            <p class="text-xs text-berry-700 font-semibold">Artisan Custom Cakes &amp; Confections</p>
-            <p class="text-xs text-cocoa-700 mt-1">Bothell, WA 98012 • +1 425 414 6735 • www.cakeflakes.com</p>
+            <h2 class="font-serif text-2xl font-bold text-cocoa-900">CAKEFLAKES LLC</h2>
+            <p class="text-xs text-berry-700 font-semibold">Artisan Custom Cakes • Bothell, WA</p>
+            <p class="text-xs text-cocoa-700 mt-1">+1 425 414 6735 • www.cakeflakes.com • @Cake_flakes</p>
           </div>
           <div class="text-right">
             <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-cream-100 border border-cream-300">Official Invoice</span>
-            <p id="invIdText" class="font-serif text-xl font-bold mt-2">#CF2601</p>
+            <p id="invIdText" class="font-serif text-xl font-bold mt-2">#CF26001</p>
             <p id="invDateText" class="text-xs text-cocoa-700"></p>
           </div>
         </div>
@@ -1004,7 +967,7 @@
   const fmtDate = (v) => v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : String(v || '').trim();
   const rows = sheet.getDataRange().getValues();
   const orders = rows.slice(1).filter(r => r[2]).map((r, i) => ({
-    id: String(r[0] || `CF26${String(i + 1).padStart(2, '0')}`).trim(),
+    id: String(r[0] || `CF26${String(i + 1).padStart(3, '0')}`).trim(),
     pickupDate: fmtDate(r[1]),
     customerName: String(r[2] || '').trim(),
     phone: String(r[3] || '').trim(),
@@ -1113,7 +1076,7 @@ function doPost(e) {
     grossSpend: parseFloat(r[8]) || 0,
     refundAmount: parseFloat(r[9]) || 0,
     netExpense: parseFloat(r[10]) || 0,
-    status: String(r[11] || '').trim()
+    status: String(r[11]) || ''
   }));
   const json = JSON.stringify({ orders });
   const cb = e && e.parameter && e.parameter.callback;
@@ -1253,6 +1216,7 @@ function doPost(e) {
       bankLiveConnected: false,
       year: new Date().getFullYear(),
       month: new Date().getMonth(),
+      rollupYear: new Date().getFullYear(),
       showCompleted: false,
       phaseFilter: 'OPEN',
       accountFilter: 'ALL',
@@ -1281,7 +1245,6 @@ function doPost(e) {
         refreshAmazonNetSheet(true);
       }
 
-      // Auto-sync across iPad & Laptop whenever returning to the browser tab/app
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && (state.sheetConfig.scriptUrl || state.sheetConfig.csvUrl)) {
           refreshFromGoogleSheet(true);
@@ -1436,6 +1399,7 @@ function doPost(e) {
       renderOrdersTab();
       renderIncomeTab();
       renderExpensesTab();
+      renderRollupAnalyticsTab();
       renderReconcileTab();
     }
 
@@ -1614,6 +1578,7 @@ function doPost(e) {
 
       tbody.innerHTML = filtered.map(o => {
         const bal = getOrderBalance(o);
+        const isXmas = isChristmasCakeOrder(o);
         const phaseBtns = PHASES.map(p => `
           <button type="button" onclick="setOrderPhase('${esc(o.id)}', '${esc(p.name)}')" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${
             p.name === o.phase ? `${p.pillClass} shadow-xs` : 'bg-cream-50 text-cocoa-800 border-cream-200 hover:bg-cream-100'
@@ -1621,15 +1586,19 @@ function doPost(e) {
         `).join('');
 
         return `
-          <tr class="hover:bg-cream-50/90 transition align-top">
+          <tr class="hover:bg-cream-50/90 transition align-top ${isXmas ? 'bg-red-50/45' : ''}">
             <td class="py-3.5 px-3.5 whitespace-nowrap">
               <div class="font-bold text-cocoa-900 text-xs">${esc(o.pickupDate)}</div>
               <div class="mt-1">${getDaysCountdownBadge(o.pickupDate)}</div>
-              <div class="text-[10px] font-bold text-berry-700 mt-1">${esc(o.id)}</div>
+              <div class="text-[10px] font-bold mt-1 ${isXmas ? 'text-red-700' : 'text-berry-700'}">${esc(o.id)}</div>
             </td>
             <td class="py-3.5 px-3.5">
               <div class="font-bold text-cocoa-900">${esc(o.customerName)}</div>
-              <div class="text-xs text-cocoa-700/80">${esc(o.eventType || 'Birthday')} ${o.phone ? `• ${esc(o.phone)}` : ''}</div>
+              <div class="text-xs mt-0.5 ${isXmas ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white font-bold text-[11px]' : 'text-cocoa-700/80'}">
+                ${isXmas ? '<i class="fa-solid fa-holly-berry text-[10px]"></i>' : ''}
+                <span>${esc(o.eventType || 'Birthday')}${!isXmas && o.phone ? ` • ${esc(o.phone)}` : ''}</span>
+              </div>
+              ${isXmas && o.phone ? `<div class="text-[11px] text-cocoa-700/80 mt-0.5">${esc(o.phone)}</div>` : ''}
             </td>
             <td class="py-3.5 px-3.5 max-w-xs">
               <div class="font-semibold text-cocoa-900">${esc(o.themeTitle || 'Custom Cake')}</div>
@@ -1699,11 +1668,15 @@ function doPost(e) {
               <div class="space-y-1.5">
                 ${list.map(o => {
                   const meta = getPhaseMeta(o.phase);
+                  const isXmas = isChristmasCakeOrder(o);
+                  const pillStyle = isXmas
+                    ? 'bg-red-600 text-white border-red-800 ring-1 ring-red-300'
+                    : meta.pillClass;
                   return `
-                    <button onclick="openEditOrderModal('${esc(o.id)}')" class="w-full text-left px-2 py-1.5 rounded-xl border text-[11px] leading-tight shadow-xs hover:brightness-95 transition ${meta.pillClass}">
+                    <button onclick="openEditOrderModal('${esc(o.id)}')" class="w-full text-left px-2 py-1.5 rounded-xl border text-[11px] leading-tight shadow-xs hover:brightness-95 transition ${pillStyle}">
                       <div class="flex items-center justify-between gap-1 font-bold truncate">
-                        <span class="truncate">${esc(o.customerName)}</span>
-                        <span class="text-[9px] uppercase bg-black/20 px-1 rounded shrink-0">${meta.short}</span>
+                        <span class="truncate">${isXmas ? '🎄 ' : ''}${esc(o.customerName)}</span>
+                        <span class="text-[9px] uppercase bg-black/25 px-1 rounded shrink-0">${meta.short}</span>
                       </div>
                       <div class="truncate text-[10px] opacity-95 mt-0.5">${esc(o.tiers || '1 Tier')} • ${esc(o.themeTitle || 'Custom Cake')}</div>
                     </button>
@@ -1732,7 +1705,7 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 5. ORDER ENTRY / EDIT MODAL (WITH CHRISTMAS CAKE 1 KG & 1/2 KG PRESETS)
+    // 5. ORDER ENTRY / EDIT MODAL (WITH CHRISTMAS CAKE & CF26001 AUTO-ID)
     // =========================================================================
     function handleEventTypeChange() {
       const ev = document.getElementById('formEventType').value;
@@ -1761,42 +1734,47 @@ function doPost(e) {
     }
 
     function openNewOrderModal(prefillDate = null) {
-      document.getElementById('orderModalSub').textContent = 'New Cakeflakes Order';
+      const targetDate = prefillDate || getLiveTodayIso();
+      const previewId = generateNextOrderId(targetDate);
+      document.getElementById('orderModalSub').textContent = `New Cakeflakes Order • Auto ID: ${previewId}`;
       document.getElementById('orderModalTitle').textContent = 'Log Order & Advance Deposit';
       document.getElementById('formOrderId').value = '';
       document.getElementById('formCustomerName').value = '';
       document.getElementById('formCustomerPhone').value = '';
-      document.getElementById('formPickupDate').value = prefillDate || getLiveTodayIso();
+      document.getElementById('formPickupDate').value = targetDate;
       document.getElementById('formEventType').value = 'Birthday';
       document.getElementById('formTiers').value = '1 Tier';
+      document.getElementById('formPhase').value = 'Order Received';
       document.getElementById('formThemeTitle').value = '';
       document.getElementById('formTierSpecs').value = '';
       document.getElementById('formFrostingColors').value = '';
       document.getElementById('formNotes').value = '';
       document.getElementById('formTotalPrice').value = '';
-      document.getElementById('formAdvancePaid').value = '0';
+      document.getElementById('formAdvancePaid').value = '50';
       document.getElementById('formAdvanceMode').value = 'Zelle';
-      document.getElementById('tierSpecsWrapper')?.classList.remove('opacity-40');
-      document.getElementById('deleteOrderModalBtn').classList.add('hidden');
-      renderModalPhaseButtons('Order Received');
+      document.getElementById('formFinalPaid').value = '0';
+      document.getElementById('deleteOrderBtn').classList.add('hidden');
+      const specsWrap = document.getElementById('tierSpecsWrapper');
+      if (specsWrap) specsWrap.classList.remove('opacity-40');
       recalcModalBalance();
 
-      const modal = document.getElementById('orderModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('orderModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function openEditOrderModal(orderId) {
       const ord = state.orders.find(o => o.id === orderId);
       if (!ord) return;
       document.getElementById('orderModalSub').textContent = `Editing Order ${ord.id}`;
-      document.getElementById('orderModalTitle').textContent = `Edit Order • ${ord.customerName}`;
+      document.getElementById('orderModalTitle').textContent = `${ord.customerName} — Order Details`;
       document.getElementById('formOrderId').value = ord.id;
-      document.getElementById('formCustomerName').value = ord.customerName;
+      document.getElementById('formCustomerName').value = ord.customerName || '';
       document.getElementById('formCustomerPhone').value = ord.phone || '';
-      document.getElementById('formPickupDate').value = ord.pickupDate;
+      document.getElementById('formPickupDate').value = ord.pickupDate || getLiveTodayIso();
       document.getElementById('formEventType').value = ord.eventType || 'Birthday';
       document.getElementById('formTiers').value = ord.tiers || '1 Tier';
+      document.getElementById('formPhase').value = ord.phase || 'Order Received';
       document.getElementById('formThemeTitle').value = ord.themeTitle || '';
       document.getElementById('formTierSpecs').value = ord.tierSpecs || '';
       document.getElementById('formFrostingColors').value = ord.frostingColors || '';
@@ -1804,76 +1782,84 @@ function doPost(e) {
       document.getElementById('formTotalPrice').value = ord.totalPrice || 0;
       document.getElementById('formAdvancePaid').value = ord.advancePaid || 0;
       document.getElementById('formAdvanceMode').value = ord.advanceMode || 'Zelle';
-      document.getElementById('deleteOrderModalBtn').classList.remove('hidden');
-      renderModalPhaseButtons(ord.phase || 'Order Received');
+      document.getElementById('formFinalPaid').value = ord.finalPaid || 0;
+      document.getElementById('deleteOrderBtn').classList.remove('hidden');
       recalcModalBalance();
 
-      const modal = document.getElementById('orderModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('orderModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeOrderModal() {
-      const modal = document.getElementById('orderModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderModalPhaseButtons(selectedPhase) {
-      document.getElementById('formOrderPhase').value = selectedPhase;
-      document.getElementById('modalPhaseButtons').innerHTML = PHASES.map(p => `
-        <button type="button" onclick="renderModalPhaseButtons('${esc(p.name)}')" class="p-2 rounded-xl border text-[11px] font-bold transition ${
-          p.name === selectedPhase ? `${p.pillClass} shadow-xs` : 'bg-cream-50 text-cocoa-800 border-cream-300 hover:bg-cream-100'
-        }">${p.step}. ${p.short}</button>
-      `).join('');
+      const m = document.getElementById('orderModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function recalcModalBalance() {
-      const total = parseFloat(document.getElementById('formTotalPrice').value) || 0;
+      const tot = parseFloat(document.getElementById('formTotalPrice').value) || 0;
       const adv = parseFloat(document.getElementById('formAdvancePaid').value) || 0;
-      document.getElementById('modalBalancePreview').textContent = fmtMoney(Math.max(0, total - adv));
+      const fin = parseFloat(document.getElementById('formFinalPaid').value) || 0;
+      const bal = Math.max(0, tot - adv - fin);
+      document.getElementById('formBalancePreview').textContent = fmtMoney(bal);
     }
 
-    function generateNextOrderId() {
-      let maxNum = 0;
+    function handlePickupDateChange() {
+      const existingId = document.getElementById('formOrderId').value.trim();
+      if (existingId) return;
+      const dt = document.getElementById('formPickupDate').value || getLiveTodayIso();
+      const nextId = generateNextOrderId(dt);
+      document.getElementById('orderModalSub').textContent = `New Cakeflakes Order • Auto ID: ${nextId}`;
+    }
+
+    function generateNextOrderId(pickupDateStr = null) {
+      const refDate = pickupDateStr || getLiveTodayIso();
+      const fullYear = /^\d{4}/.test(refDate) ? refDate.slice(0, 4) : String(new Date().getFullYear());
+      const yy = fullYear.slice(-2);
+      const prefix = `CF${yy}`;
+
+      let maxSeq = 0;
       state.orders.forEach(o => {
-        const match = String(o.id || '').match(/(\d+)$/);
+        const idStr = String(o.id || '').trim().toUpperCase();
+        const match = idStr.match(new RegExp(`^${prefix}(\\d+)$`));
         if (match) {
-          const n = parseInt(match[1], 10);
-          if (n > maxNum && n < 9999) maxNum = n;
+          const seq = parseInt(match[1], 10);
+          if (!isNaN(seq) && seq > maxSeq) maxSeq = seq;
         }
       });
-      const next = maxNum > 0 ? maxNum + 1 : 2601;
-      return `CF${next}`;
+
+      const nextSeq = maxSeq + 1;
+      return `${prefix}${String(nextSeq).padStart(3, '0')}`;
     }
 
     function saveOrderModal(e) {
       e.preventDefault();
       const existingId = document.getElementById('formOrderId').value.trim();
       const existingOrd = existingId ? state.orders.find(o => o.id === existingId) : null;
+      const pickupDateVal = document.getElementById('formPickupDate').value;
 
       const orderObj = {
-        id: existingId || generateNextOrderId(),
-        pickupDate: document.getElementById('formPickupDate').value,
+        id: existingId || generateNextOrderId(pickupDateVal),
+        pickupDate: pickupDateVal,
         customerName: document.getElementById('formCustomerName').value.trim(),
         phone: document.getElementById('formCustomerPhone').value.trim(),
         eventType: document.getElementById('formEventType').value,
         themeTitle: document.getElementById('formThemeTitle').value.trim(),
-        tiers: document.getElementById('formTiers').value,
+        tiers: document.getElementById('formTiers').value.trim() || '1 Tier',
         tierSpecs: document.getElementById('formTierSpecs').value.trim(),
         frostingColors: document.getElementById('formFrostingColors').value.trim(),
         notes: document.getElementById('formNotes').value.trim(),
         totalPrice: parseFloat(document.getElementById('formTotalPrice').value) || 0,
         advancePaid: parseFloat(document.getElementById('formAdvancePaid').value) || 0,
         advanceMode: document.getElementById('formAdvanceMode').value,
-        finalPaid: existingOrd ? (parseFloat(existingOrd.finalPaid) || 0) : 0,
-        finalMode: existingOrd ? (existingOrd.finalMode || 'Pending') : 'Pending',
-        phase: document.getElementById('formOrderPhase').value
+        finalPaid: parseFloat(document.getElementById('formFinalPaid').value) || 0,
+        finalMode: existingOrd ? existingOrd.finalMode : 'Pending',
+        phase: document.getElementById('formPhase').value
       };
 
-      if (existingId) {
-        const idx = state.orders.findIndex(o => o.id === existingId);
-        if (idx !== -1) state.orders[idx] = orderObj;
+      if (existingOrd) {
+        Object.assign(existingOrd, orderObj);
       } else {
         state.orders.push(orderObj);
       }
@@ -1882,27 +1868,27 @@ function doPost(e) {
       pushOrderToGoogleSheet(orderObj, 'upsert');
       closeOrderModal();
       renderAll();
-      showToast(`Saved ${orderObj.id} (${orderObj.customerName}) & synced to Drive`, 'success');
+      showToast(`Saved order ${orderObj.id} for ${orderObj.customerName}`, 'success');
     }
 
-    function deleteEditingOrder() {
+    function deleteCurrentOrder() {
       const id = document.getElementById('formOrderId').value.trim();
       if (!id) return;
       const idx = state.orders.findIndex(o => o.id === id);
       if (idx === -1) return;
-      const removed = state.orders.splice(idx, 1)[0];
+      const [removed] = state.orders.splice(idx, 1);
       saveAllStorage();
       pushOrderToGoogleSheet(removed, 'delete');
       closeOrderModal();
       renderAll();
-      showToast(`Deleted order ${removed.id}`, 'info');
+      showToast(`Deleted order ${id}`, 'info');
     }
 
     // =========================================================================
-    // 6. TAB 2: CASH INCOME, COLLECT BALANCE & INVOICE MODAL
+    // 6. TAB 2: CASH INCOME, PICKUP COLLECTION & PRINTABLE INVOICES
     // =========================================================================
     function renderIncomeTab() {
-      let contracted = 0, collected = 0, pending = 0, pendingCnt = 0;
+      let contracted = 0, collected = 0, pending = 0, pendingCount = 0;
       let zelle = 0, card = 0, cash = 0;
 
       state.orders.forEach(o => {
@@ -1913,40 +1899,33 @@ function doPost(e) {
         contracted += tot;
         collected += (adv + fin);
         pending += bal;
-        if (bal > 0) pendingCnt += 1;
+        if (bal > 0) pendingCount += 1;
 
         if (o.advanceMode === 'Zelle') zelle += adv;
         else if (o.advanceMode === 'Credit Card') card += adv;
         else if (o.advanceMode === 'Cash') cash += adv;
 
         if (fin > 0) {
-          if (o.finalMode === 'Zelle') zelle += fin;
-          else if (o.finalMode === 'Credit Card') card += fin;
+          if (o.finalMode === 'Credit Card') card += fin;
           else if (o.finalMode === 'Cash') cash += fin;
+          else zelle += fin;
         }
       });
 
       document.getElementById('incKpiContracted').textContent = fmtMoney(contracted);
-      document.getElementById('incKpiCount').textContent = `Across ${state.orders.length} orders`;
+      document.getElementById('incKpiOrderCount').textContent = `Across ${state.orders.length} orders`;
       document.getElementById('incKpiCollected').textContent = fmtMoney(collected);
       document.getElementById('incKpiPending').textContent = fmtMoney(pending);
-      document.getElementById('incKpiPendingCount').textContent = `${pendingCnt} orders due at pickup`;
+      document.getElementById('incKpiPendingCount').textContent = `${pendingCount} orders due on pickup`;
       document.getElementById('incModeZelle').textContent = fmtMoney(zelle);
       document.getElementById('incModeCard').textContent = fmtMoney(card);
       document.getElementById('incModeCash').textContent = fmtMoney(cash);
 
-      const statusFilt = document.getElementById('incomeStatusFilter')?.value || 'ALL';
-      const list = state.orders
-        .filter(o => {
-          const bal = getOrderBalance(o);
-          if (statusFilt === 'DUE' && bal <= 0) return false;
-          if (statusFilt === 'PAID' && bal > 0) return false;
-          return true;
-        })
-        .sort((a, b) => String(b.pickupDate).localeCompare(String(a.pickupDate)));
-
-      document.getElementById('incomeTableBody').innerHTML = list.map(o => {
+      const tbody = document.getElementById('incomeTableBody');
+      const sorted = [...state.orders].sort((a, b) => String(b.pickupDate).localeCompare(String(a.pickupDate)));
+      tbody.innerHTML = sorted.map(o => {
         const bal = getOrderBalance(o);
+        const isPaid = bal <= 0 && (parseFloat(o.totalPrice) || 0) > 0;
         return `
           <tr class="hover:bg-cream-50">
             <td class="py-3 px-3.5 font-bold text-berry-700">${esc(o.id)}</td>
@@ -1958,17 +1937,16 @@ function doPost(e) {
             <td class="py-3 px-3.5 text-right font-bold tabular-nums">${fmtMoney(o.totalPrice)}</td>
             <td class="py-3 px-3.5 text-right text-emerald-800 font-semibold tabular-nums">${fmtMoney(o.advancePaid)}</td>
             <td class="py-3 px-3.5 text-xs">${esc(o.advanceMode || 'Zelle')}</td>
-            <td class="py-3 px-3.5 text-right font-bold tabular-nums ${bal > 0 ? 'text-amber-800' : 'text-emerald-700'}">${fmtMoney(bal)}</td>
+            <td class="py-3 px-3.5 text-right text-emerald-800 font-semibold tabular-nums">${fmtMoney(o.finalPaid)}</td>
+            <td class="py-3 px-3.5 text-right font-bold tabular-nums ${bal > 0 ? 'text-amber-800' : 'text-cocoa-700/50'}">${fmtMoney(bal)}</td>
             <td class="py-3 px-3.5">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${bal > 0 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}">
-                ${bal > 0 ? 'Balance Due' : 'Paid in Full'}
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+                ${isPaid ? 'Paid in Full' : 'Advance Paid'}
               </span>
             </td>
             <td class="py-3 px-3.5 text-right whitespace-nowrap">
-              <div class="inline-flex items-center gap-1.5">
-                ${bal > 0 ? `<button onclick="openCollectModal('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Collect</button>` : ''}
-                <button onclick="openInvoiceModal('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs font-semibold">Invoice</button>
-              </div>
+              ${bal > 0 ? `<button onclick="openCollectModal('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold mr-1">Collect</button>` : ''}
+              <button onclick="openInvoiceModal('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-semibold">Invoice</button>
             </td>
           </tr>
         `;
@@ -1979,22 +1957,22 @@ function doPost(e) {
       const ord = state.orders.find(o => o.id === orderId);
       if (!ord) return;
       document.getElementById('collectOrderId').value = ord.id;
-      document.getElementById('collectTitle').textContent = `Collect Balance • ${ord.id}`;
-      document.getElementById('collectCustName').textContent = ord.customerName;
-      document.getElementById('collectCakeName').textContent = ord.themeTitle;
-      document.getElementById('collectDueAmt').textContent = fmtMoney(getOrderBalance(ord));
-      const modal = document.getElementById('collectModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('collectModalTitle').textContent = `Collect Balance • ${ord.id}`;
+      document.getElementById('collectCustomerInfo').textContent = ord.customerName;
+      document.getElementById('collectThemeInfo').textContent = ord.themeTitle;
+      document.getElementById('collectBalanceAmt').textContent = fmtMoney(getOrderBalance(ord));
+      const m = document.getElementById('collectModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeCollectModal() {
-      const modal = document.getElementById('collectModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('collectModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
-    function confirmCollectBalance(mode) {
+    function confirmPickupCollection(mode) {
       const id = document.getElementById('collectOrderId').value;
       const ord = state.orders.find(o => o.id === id);
       if (!ord) return;
@@ -2005,7 +1983,7 @@ function doPost(e) {
       pushOrderToGoogleSheet(ord, 'upsert');
       closeCollectModal();
       renderAll();
-      showToast(`Collected ${fmtMoney(due)} via ${mode} for ${ord.id}`, 'success');
+      showToast(`Collected ${fmtMoney(due)} via ${mode} for ${ord.customerName}`, 'success');
     }
 
     function openInvoiceModal(orderId) {
@@ -2013,16 +1991,16 @@ function doPost(e) {
       renderInvoiceModalBody();
       document.body.classList.remove('print-mode-calendar', 'print-mode-orders');
       document.body.classList.add('print-mode-invoice');
-      const modalEl = document.getElementById('invoiceModal');
-      modalEl.classList.remove('hidden');
-      modalEl.classList.add('flex');
+      const m = document.getElementById('invoiceModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeInvoiceModal() {
       document.body.classList.remove('print-mode-invoice');
-      const modalEl = document.getElementById('invoiceModal');
-      modalEl.classList.add('hidden');
-      modalEl.classList.remove('flex');
+      const m = document.getElementById('invoiceModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function renderInvoiceModalBody() {
@@ -2032,245 +2010,154 @@ function doPost(e) {
       document.getElementById('invIdText').textContent = `#${ord.id}`;
       document.getElementById('invDateText').textContent = `Pickup Date: ${ord.pickupDate}`;
       document.getElementById('invCustText').textContent = ord.customerName;
-      document.getElementById('invPhoneText').textContent = ord.phone || '';
-      document.getElementById('invThemeText').textContent = ord.themeTitle;
-      document.getElementById('invSpecsText').textContent = `${ord.tiers || ''} ${ord.tierSpecs ? '• ' + ord.tierSpecs : ''} ${ord.frostingColors ? '• ' + ord.frostingColors : ''}`;
+      document.getElementById('invPhoneText').textContent = ord.phone || 'Bothell, WA Pickup';
+      document.getElementById('invThemeText').textContent = `${ord.themeTitle} (${ord.tiers})`;
+      document.getElementById('invSpecsText').textContent = [ord.tierSpecs, ord.frostingColors, ord.notes].filter(Boolean).join(' • ');
       document.getElementById('invTotalCell').textContent = fmtMoney(ord.totalPrice);
       document.getElementById('invSubCell').textContent = fmtMoney(ord.totalPrice);
       document.getElementById('invAdvCell').textContent = `-${fmtMoney(ord.advancePaid)} (${ord.advanceMode || 'Zelle'})`;
       document.getElementById('invFinCell').textContent = `-${fmtMoney(ord.finalPaid)}`;
       document.getElementById('invBalCell').textContent = bal > 0 ? fmtMoney(bal) : '$0.00 (PAID)';
-      const showPP = document.getElementById('invoicePayPalToggle').checked;
-      document.getElementById('invPayPalText').style.display = showPP ? 'block' : 'none';
+      const showPayPal = document.getElementById('invoicePayPalToggle').checked;
+      document.getElementById('invPayPalText').style.display = showPayPal ? 'block' : 'none';
     }
 
     // =========================================================================
-    // 7. TAB 3: MULTI-ACCOUNT EXPENSES TRACKER & AMAZON NET ORDERS 2026
+    // 7. TAB 3: EXPENSES TRACKER & AMAZON NET ORDERS 2026
     // =========================================================================
     function getCombinedExpenseRows() {
-      const rows = [...state.expenses];
+      const amzRows = (state.amazonNetLines || []).map((a, idx) => ({
+        id: `AMZ-${idx}`,
+        date: a.orderDate || '2026-11-08',
+        account: 'Amazon Net Orders 2026',
+        merchant: a.title || a.orderId || 'Amazon Order',
+        category: a.category || 'Amazon Supply',
+        amount: parseFloat(a.netExpense) || 0,
+        isBusiness: true
+      }));
+      return [...state.expenses, ...amzRows];
+    }
 
-      // Add Chase Debit Card outflows from Tab 5 bank ledger
-      state.bankTransactions.forEach((tx, i) => {
-        if (tx.amount < 0) {
-          rows.push({
-            id: `DEBIT-${i}`,
-            date: tx.date,
-            account: 'Chase Debit Card',
-            merchant: tx.description,
-            category: tx.category || 'Bank Outflow',
-            amount: Math.abs(tx.amount),
-            isBusiness: true
-          });
-        }
-      });
-
-      // Add Amazon Net Orders 2026 lines
-      state.amazonNetLines.forEach((amz, i) => {
-        rows.push({
-          id: `AMZ-${i}`,
-          date: amz.orderDate,
-          account: 'Amazon Net Orders 2026',
-          merchant: `${amz.orderId} — ${amz.title}`,
-          category: amz.category || 'Amazon Supply',
-          amount: parseFloat(amz.netExpense) || 0,
-          isBusiness: true
-        });
-      });
-
-      return rows;
+    function addQuickExpense(e) {
+      e.preventDefault();
+      const row = {
+        id: `EXP-${Date.now()}`,
+        date: document.getElementById('quickExpDate').value || getLiveTodayIso(),
+        account: document.getElementById('quickExpAccount').value,
+        merchant: document.getElementById('quickExpMerchant').value.trim(),
+        category: document.getElementById('quickExpCategory').value.trim(),
+        amount: parseFloat(document.getElementById('quickExpAmount').value) || 0,
+        isBusiness: true
+      };
+      state.expenses.unshift(row);
+      saveAllStorage();
+      document.getElementById('quickExpMerchant').value = '';
+      document.getElementById('quickExpAmount').value = '';
+      renderAll();
+      showToast(`Added expense: ${row.merchant} (${fmtMoney(row.amount)})`, 'success');
     }
 
     function renderExpensesTab() {
-      const allRows = getCombinedExpenseRows();
-      const bizRows = allRows.filter(r => r.isBusiness !== false);
-      const totalBiz = bizRows.reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
-      const amzTotal = bizRows.filter(r => r.account === 'Amazon Net Orders 2026').reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
-      const chaseCcTotal = bizRows.filter(r => r.account === 'Chase Credit Card (4052)').reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
-      const debitPrimeTotal = bizRows.filter(r => r.account === 'Chase Debit Card' || r.account === 'US Prime Credit Card').reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+      const dateInput = document.getElementById('quickExpDate');
+      if (dateInput && !dateInput.value) dateInput.value = getLiveTodayIso();
 
-      const collectedInc = state.orders.reduce((s, o) => s + (parseFloat(o.advancePaid) || 0) + (parseFloat(o.finalPaid) || 0), 0);
+      const combined = getCombinedExpenseRows();
+      const businessRows = combined.filter(r => r.isBusiness !== false);
+      const totalBiz = businessRows.reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+      const chaseTotal = businessRows.filter(r => r.account === 'Chase Credit Card (4052)').reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+      const amzTotal = businessRows.filter(r => r.account === 'Amazon Net Orders 2026').reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+      const collectedIncome = state.orders.reduce((s, o) => s + (parseFloat(o.advancePaid) || 0) + (parseFloat(o.finalPaid) || 0), 0);
+      const netCash = collectedIncome - totalBiz;
 
       document.getElementById('expKpiTotal').textContent = fmtMoney(totalBiz);
-      document.getElementById('expKpiCount').textContent = `${bizRows.length} deductible entries`;
+      document.getElementById('expKpiChaseCard').textContent = fmtMoney(chaseTotal);
       document.getElementById('expKpiAmazon').textContent = fmtMoney(amzTotal);
-      document.getElementById('expKpiChaseCard').textContent = fmtMoney(chaseCcTotal);
-      document.getElementById('expKpiDebitPrime').textContent = fmtMoney(debitPrimeTotal);
-      document.getElementById('expKpiNetCash').textContent = fmtMoney(collectedInc - totalBiz);
+      document.getElementById('expKpiNetCash').textContent = `${netCash >= 0 ? '+' : ''}${fmtMoney(netCash)}`;
 
-      const accounts = ['ALL', 'Amazon Net Orders 2026', 'Chase Credit Card (4052)', 'Chase Debit Card', 'US Prime Credit Card'];
-      document.getElementById('accountFilterPills').innerHTML = accounts.map(acc => `
-        <button onclick="setAccountFilter('${esc(acc)}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-          state.accountFilter === acc ? 'bg-cocoa-900 text-white border-cocoa-900' : 'bg-cream-50 text-cocoa-800 border-cream-300 hover:bg-cream-100'
-        }">${acc === 'ALL' ? 'All Accounts' : esc(acc)}</button>
-      `).join('');
-
-      const q = (document.getElementById('expenseSearchInput')?.value || '').trim().toLowerCase();
-      const filtered = allRows
-        .filter(r => {
-          if (state.accountFilter !== 'ALL' && r.account !== state.accountFilter) return false;
-          if (q && !`${r.merchant} ${r.category} ${r.account} ${r.date}`.toLowerCase().includes(q)) return false;
-          return true;
-        })
+      const filterAcct = document.getElementById('expAccountFilter')?.value || 'ALL';
+      const rows = combined
+        .filter(r => filterAcct === 'ALL' || r.account === filterAcct)
         .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-      document.getElementById('expensesTableBody').innerHTML = filtered.map(r => `
-        <tr class="hover:bg-cream-50 ${r.isBusiness === false ? 'opacity-60 bg-rose-50/30' : ''}">
-          <td class="py-2.5 px-3.5 text-xs font-semibold whitespace-nowrap">${esc(r.date)}</td>
-          <td class="py-2.5 px-3.5 text-xs font-bold text-berry-800 whitespace-nowrap">${esc(r.account)}</td>
-          <td class="py-2.5 px-3.5 font-medium text-cocoa-900">${esc(r.merchant)}</td>
-          <td class="py-2.5 px-3.5 text-xs text-cocoa-700">${esc(r.category)}</td>
-          <td class="py-2.5 px-3.5 text-right font-bold tabular-nums whitespace-nowrap">${fmtMoney(r.amount)}</td>
-          <td class="py-2.5 px-3.5 whitespace-nowrap">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.isBusiness !== false ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">
-              ${r.isBusiness !== false ? 'Business' : 'Personal (Excluded)'}
+      document.getElementById('expensesTableBody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-cream-50">
+          <td class="py-3 px-4 text-xs font-semibold whitespace-nowrap">${esc(r.date)}</td>
+          <td class="py-3 px-4 text-xs font-semibold">${esc(r.account)}</td>
+          <td class="py-3 px-4 font-medium text-cocoa-900">${esc(r.merchant)}</td>
+          <td class="py-3 px-4 text-xs text-cocoa-700">${esc(r.category)}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.isBusiness !== false ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-700'}">
+              ${r.isBusiness !== false ? 'Business' : 'Personal'}
             </span>
           </td>
-          <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
-            ${String(r.id).startsWith('CC-') || String(r.id).startsWith('CSV-') ? `
-              <button onclick="toggleExpenseBusinessFlag('${esc(r.id)}')" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-semibold border border-cream-300">
-                Toggle Tax Tag
-              </button>
-            ` : '<span class="text-[11px] text-cocoa-700/60">Synced</span>'}
-          </td>
+          <td class="py-3 px-4 text-right font-bold tabular-nums">${fmtMoney(r.amount)}</td>
         </tr>
       `).join('');
     }
 
-    function setAccountFilter(acc) {
-      state.accountFilter = acc;
-      renderExpensesTab();
-    }
-
-    function toggleExpenseBusinessFlag(id) {
-      const item = state.expenses.find(e => e.id === id);
-      if (!item) return;
-      item.isBusiness = item.isBusiness === false ? true : false;
-      saveAllStorage();
-      renderExpensesTab();
-      renderReconcileTab();
-    }
-
-    function handleExpenseCsvUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const lines = String(e.target.result || '').split(/\r?\n/).filter(Boolean);
-        let added = 0;
-        lines.slice(1).forEach((line, idx) => {
-          const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
-          if (cols.length >= 3) {
-            const amt = Math.abs(parseFloat(cols[cols.length - 1]) || parseFloat(cols[cols.length - 2]) || 0);
-            if (amt > 0) {
-              state.expenses.push({
-                id: `CSV-${Date.now()}-${idx}`,
-                date: parseShortSheetDate(cols[0]),
-                account: 'US Prime Credit Card',
-                merchant: cols[2] || cols[1] || 'Card Purchase',
-                category: cols[3] || 'Supplies',
-                amount: amt,
-                isBusiness: true
-              });
-              added += 1;
-            }
-          }
-        });
-        saveAllStorage();
-        renderAll();
-        showToast(`Imported ${added} transactions into US Prime Credit Card`, 'success');
-      };
-      reader.readAsText(file);
-    }
-
     // =========================================================================
-    // 8. TAB 5: CHASE BANK RECONCILIATION
+    // 8. TAB 5: FINANCIAL & CHASE BANK RECONCILIATION
     // =========================================================================
     function renderReconcileTab() {
-      const deposits = state.bankTransactions.filter(t => t.amount > 0).reduce((s, t) => s + t.amount, 0);
-      const withdrawals = state.bankTransactions.filter(t => t.amount < 0).reduce((s, t) => s + Math.abs(t.amount), 0);
-      const bookedTotal = 26813.00;
-      const tab3Spend = getCombinedExpenseRows().filter(r => r.isBusiness !== false).reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+      const txns = state.bankTransactions || [];
+      const deposits = txns.filter(t => (parseFloat(t.amount) || 0) > 0).reduce((s, t) => s + (parseFloat(t.amount) || 0), 0);
+      const debits = txns.filter(t => (parseFloat(t.amount) || 0) < 0).reduce((s, t) => s + Math.abs(parseFloat(t.amount) || 0), 0);
+      const net = deposits - debits;
 
-      document.getElementById('recBookedOrders').textContent = fmtMoney(bookedTotal);
-      document.getElementById('recBankDeposits').textContent = fmtMoney(deposits);
-      const depDiff = deposits - bookedTotal;
-      document.getElementById('recDepositDiff').textContent = `${depDiff >= 0 ? '+' : ''}${fmtMoney(depDiff)}`;
+      document.getElementById('recKpiDeposits').textContent = fmtMoney(deposits);
+      document.getElementById('recKpiDebits').textContent = fmtMoney(debits);
+      document.getElementById('recKpiNetBank').textContent = `${net >= 0 ? '+' : ''}${fmtMoney(net)}`;
+      document.getElementById('recKpiStatusNote').textContent = txns.length > 0 ? `${txns.length} Chase transactions synced` : 'Connect Chase Bank Sheet to sync';
 
-      document.getElementById('recTab3Spend').textContent = fmtMoney(tab3Spend);
-      document.getElementById('recBankWithdrawals').textContent = fmtMoney(withdrawals);
-      const outDiff = withdrawals - tab3Spend;
-      document.getElementById('recOutflowDiff').textContent = `${outDiff >= 0 ? '+' : ''}${fmtMoney(outDiff)}`;
-
-      if (state.bankScriptUrl) {
-        document.getElementById('bankConnectBtnLabel').textContent = 'Bank Sheet Connected ✓';
+      const tbody = document.getElementById('reconcileTableBody');
+      if (txns.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-xs text-cocoa-700">No bank rows synced yet. Click <strong>Connect Bank Sheet</strong> above to link your Chase reconciliation tab.</td></tr>`;
+        return;
       }
-
-      const typeFilt = document.getElementById('bankTypeFilter')?.value || 'ALL';
-      const q = (document.getElementById('bankSearchInput')?.value || '').trim().toLowerCase();
-      const filtered = state.bankTransactions.filter(t => {
-        if (typeFilt === 'DEPOSIT' && t.amount <= 0) return false;
-        if (typeFilt === 'WITHDRAWAL' && t.amount >= 0) return false;
-        if (q && !`${t.description} ${t.category} ${t.date}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      document.getElementById('bankTransactionsBody').innerHTML = filtered.map(t => `
-        <tr class="hover:bg-cream-50">
-          <td class="py-2.5 px-3 text-xs font-semibold whitespace-nowrap">${esc(t.date)}</td>
-          <td class="py-2.5 px-3 font-medium text-cocoa-900">${esc(t.description)}</td>
-          <td class="py-2.5 px-3 text-xs text-cocoa-700">${esc(t.category)}</td>
-          <td class="py-2.5 px-3 text-right font-bold tabular-nums whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-700' : 'text-rose-700'}">
-            ${t.amount >= 0 ? '+' : ''}${fmtMoney(t.amount)}
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function handleBankCsvUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const lines = String(e.target.result || '').split(/\r?\n/).filter(Boolean);
-        const parsed = [];
-        lines.slice(1).forEach(line => {
-          const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
-          if (cols.length >= 4 && !line.toUpperCase().includes('TOTAL')) {
-            const amt = parseFloat(cols[3]) || parseFloat(cols[cols.length - 1]) || 0;
-            if (amt !== 0) {
-              parsed.push({
-                date: parseShortSheetDate(cols[1] || cols[0]),
-                description: cols[2] || 'Chase Entry',
-                category: cols[4] || 'Chase Checking',
-                amount: amt
-              });
-            }
-          }
-        });
-        state.bankTransactions = parsed;
-        saveAllStorage();
-        renderAll();
-        showToast(`Loaded ${parsed.length} Chase bank rows from CSV`, 'success');
-      };
-      reader.readAsText(file);
+      tbody.innerHTML = txns.slice(0, 100).map(t => {
+        const amt = parseFloat(t.amount) || 0;
+        return `
+          <tr class="hover:bg-cream-50">
+            <td class="py-3 px-4 text-xs font-semibold whitespace-nowrap">${esc(t.date)}</td>
+            <td class="py-3 px-4 font-medium text-cocoa-900">${esc(t.description)}</td>
+            <td class="py-3 px-4 text-xs text-cocoa-700">${esc(t.category)}</td>
+            <td class="py-3 px-4 text-right font-bold tabular-nums ${amt >= 0 ? 'text-emerald-800' : 'text-rose-700'}">${fmtMoney(amt)}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     // =========================================================================
-    // 9. GOOGLE SHEETS 2-WAY SYNC (ORDERS, AMAZON NET ORDERS & CHASE BANK)
+    // 9. GOOGLE SHEETS 2-WAY SYNC (JSONP + FETCH POST) & CSV EXPORTS
     // =========================================================================
+    function updateSheetStatusBadge() {
+      const dot = document.getElementById('sheetStatusDot');
+      const lbl = document.getElementById('sheetStatusLabel');
+      if (!dot || !lbl) return;
+      if (state.sheetConfig.scriptUrl) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        lbl.textContent = '2-Way Sheet Live';
+      } else if (state.sheetConfig.csvUrl) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-blue-500';
+        lbl.textContent = 'CSV Feed Live';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        lbl.textContent = 'Google Sheet Sync';
+      }
+    }
+
     function openSheetModal() {
       document.getElementById('inputOrderScriptUrl').value = state.sheetConfig.scriptUrl || '';
       document.getElementById('inputOrderCsvUrl').value = state.sheetConfig.csvUrl || '';
-      const modal = document.getElementById('sheetModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('sheetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeSheetModal() {
-      const modal = document.getElementById('sheetModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('sheetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function saveOrderSheetConfig() {
@@ -2282,69 +2169,45 @@ function doPost(e) {
       refreshFromGoogleSheet(false);
     }
 
-    function updateSheetStatusBadge() {
-      const dot = document.getElementById('sheetStatusDot');
-      const lbl = document.getElementById('sheetStatusLabel');
-      if (state.sheetConfig.scriptUrl) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
-        lbl.textContent = '2-Way Sheet Live';
-      } else if (state.sheetConfig.csvUrl) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
-        lbl.textContent = 'CSV Feed Live';
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-        lbl.textContent = 'Google Sheet Sync';
-      }
-    }
-
     function fetchJsonp(url) {
       return new Promise((resolve, reject) => {
-        const cbName = `cb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const cbName = `cfJsonpCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
         const script = document.createElement('script');
         const timer = setTimeout(() => {
           cleanup();
           reject(new Error('JSONP timeout'));
         }, 12000);
+
         function cleanup() {
           clearTimeout(timer);
           delete window[cbName];
-          script.remove();
+          if (script.parentNode) script.parentNode.removeChild(script);
         }
+
         window[cbName] = (data) => {
           cleanup();
           resolve(data);
         };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${cbName}&_t=${Date.now()}`;
         script.onerror = () => {
           cleanup();
-          reject(new Error('JSONP load error'));
+          reject(new Error('JSONP script error'));
         };
-        script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${cbName}&t=${Date.now()}`;
         document.body.appendChild(script);
       });
     }
 
     async function refreshFromGoogleSheet(silent = false) {
-      const { scriptUrl, csvUrl } = state.sheetConfig;
-      if (!scriptUrl && !csvUrl) {
-        if (!silent) openSheetModal();
-        return;
-      }
       const icon = document.getElementById('refreshSheetIcon');
       if (icon) icon.classList.add('fa-spin');
-
       try {
-        if (scriptUrl) {
-          let json = null;
-          try {
-            const res = await fetch(`${scriptUrl}${scriptUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
-            json = await res.json();
-          } catch (_) {
-            json = await fetchJsonp(scriptUrl);
-          }
-
+        if (state.sheetConfig.scriptUrl) {
+          const json = await fetchJsonp(state.sheetConfig.scriptUrl);
           if (json && Array.isArray(json.orders)) {
             const remoteOrders = json.orders.map((r, i) => ({
-              id: String(r.id || `CF26${String(i + 1).padStart(2, '0')}`).trim(),
+              id: String(r.id || `CF26${String(i + 1).padStart(3, '0')}`).trim(),
               pickupDate: parseShortSheetDate(r.pickupDate),
               customerName: String(r.customerName || '').trim(),
               phone: String(r.phone || '').trim(),
@@ -2362,7 +2225,6 @@ function doPost(e) {
               phase: normalizePhaseLabel(r.phase)
             }));
 
-            // Preserve any brand-new order currently in-flight to Google Drive until confirmed in sheet
             const remoteIdSet = new Set(remoteOrders.map(o => o.id.toUpperCase()));
             state.pendingOrderSyncIds = (state.pendingOrderSyncIds || []).filter(pid => !remoteIdSet.has(pid.toUpperCase()));
             const unconfirmedLocal = state.orders.filter(o =>
@@ -2375,45 +2237,52 @@ function doPost(e) {
             renderAll();
             if (!silent) showToast(`Synced ${state.orders.length} orders from Cakeflakes_Orders!`, 'success');
           }
-        } else if (csvUrl) {
-          const res = await fetch(`${csvUrl}${csvUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
+        } else if (state.sheetConfig.csvUrl) {
+          const res = await fetch(`${state.sheetConfig.csvUrl}${state.sheetConfig.csvUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`);
           const text = await res.text();
-          const lines = text.split(/\r?\n/).filter(Boolean);
-          if (lines.length > 1) {
-            const remoteOrders = lines.slice(1).map((line, i) => {
-              const cols = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || line.split(',');
-              const clean = (idx) => (cols[idx] || '').replace(/^"|"$/g, '').trim();
-              return {
-                id: clean(0) || `CF26${String(i + 1).padStart(2, '0')}`,
-                pickupDate: parseShortSheetDate(clean(1)),
-                customerName: clean(2),
-                phone: clean(3),
-                eventType: clean(4) || 'Birthday',
-                themeTitle: clean(5),
-                tiers: clean(6) || '1 Tier',
-                tierSpecs: clean(7),
-                frostingColors: clean(8),
-                notes: clean(9),
-                totalPrice: parseFloat(clean(10)) || 0,
-                advancePaid: parseFloat(clean(11)) || 0,
-                advanceMode: clean(12) || 'Zelle',
-                finalPaid: parseFloat(clean(13)) || 0,
-                finalMode: (parseFloat(clean(13)) || 0) > 0 ? 'Zelle' : 'Pending',
-                phase: normalizePhaseLabel(clean(14))
-              };
-            }).filter(o => o.customerName);
-            state.orders = remoteOrders;
+          const parsed = parseOrdersCsvText(text);
+          if (parsed.length > 0) {
+            state.orders = parsed;
             state.lastOrdersSyncAt = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
             saveAllStorage();
             renderAll();
             if (!silent) showToast(`Loaded ${state.orders.length} orders from CSV feed!`, 'success');
           }
+        } else if (!silent) {
+          openSheetModal();
         }
       } catch (err) {
         if (!silent) showToast('Could not reach Customer Orders Google Sheet.', 'info');
       } finally {
         if (icon) icon.classList.remove('fa-spin');
       }
+    }
+
+    function parseOrdersCsvText(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      return lines.slice(1).map((line, i) => {
+        const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+        if (!cols[2]) return null;
+        return {
+          id: cols[0] || `CF26${String(i + 1).padStart(3, '0')}`,
+          pickupDate: parseShortSheetDate(cols[1]),
+          customerName: cols[2] || '',
+          phone: cols[3] || '',
+          eventType: cols[4] || 'Birthday',
+          themeTitle: cols[5] || '',
+          tiers: cols[6] || '1 Tier',
+          tierSpecs: cols[7] || '',
+          frostingColors: cols[8] || '',
+          notes: cols[9] || '',
+          totalPrice: parseFloat(cols[10]) || 0,
+          advancePaid: parseFloat(cols[11]) || 0,
+          advanceMode: cols[12] || 'Zelle',
+          finalPaid: parseFloat(cols[13]) || 0,
+          finalMode: (parseFloat(cols[13]) || 0) > 0 ? 'Zelle' : 'Pending',
+          phase: normalizePhaseLabel(cols[14])
+        };
+      }).filter(Boolean);
     }
 
     async function pushOrderToGoogleSheet(order, action = 'upsert') {
@@ -2430,7 +2299,7 @@ function doPost(e) {
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, order })
         });
-        setTimeout(() => refreshFromGoogleSheet(true), 1800);
+        setTimeout(() => refreshFromGoogleSheet(true), 1600);
       } catch (err) {
         console.error('Sheet push error:', err);
       }
@@ -2438,15 +2307,15 @@ function doPost(e) {
 
     function openAmazonModal() {
       document.getElementById('inputAmazonScriptUrl').value = state.amazonScriptUrl || '';
-      const modal = document.getElementById('amazonModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('amazonModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeAmazonModal() {
-      const modal = document.getElementById('amazonModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('amazonModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function saveAmazonSheetConfig() {
@@ -2457,45 +2326,32 @@ function doPost(e) {
     }
 
     async function refreshAmazonNetSheet(silent = false) {
-      if (!state.amazonScriptUrl) {
-        if (!silent) openAmazonModal();
-        return;
-      }
-      const icon = document.getElementById('refreshAmazonIcon');
-      if (icon) icon.classList.add('fa-spin');
+      if (!state.amazonScriptUrl) return;
       try {
-        let json = null;
-        try {
-          const res = await fetch(`${state.amazonScriptUrl}${state.amazonScriptUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
-          json = await res.json();
-        } catch (_) {
-          json = await fetchJsonp(state.amazonScriptUrl);
-        }
+        const json = await fetchJsonp(state.amazonScriptUrl);
         if (json && Array.isArray(json.orders)) {
           state.amazonNetLines = json.orders;
-          document.getElementById('amazonSyncBtnLabel').textContent = 'Amazon Sheet Connected ✓';
+          state.amazonLiveConnected = true;
           saveAllStorage();
           renderAll();
-          if (!silent) showToast(`Synced ${json.orders.length} rows from Amazon Net Orders 2026!`, 'success');
+          if (!silent) showToast(`Loaded ${json.orders.length} Amazon Net Orders!`, 'success');
         }
       } catch (err) {
-        if (!silent) showToast('Could not reach Amazon Net Orders Google Sheet.', 'info');
-      } finally {
-        if (icon) icon.classList.remove('fa-spin');
+        if (!silent) showToast('Could not reach Amazon Net Orders sheet.', 'info');
       }
     }
 
     function openBankModal() {
       document.getElementById('inputBankScriptUrl').value = state.bankScriptUrl || '';
-      const modal = document.getElementById('bankModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('bankModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeBankModal() {
-      const modal = document.getElementById('bankModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('bankModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function saveBankSheetConfig() {
@@ -2506,69 +2362,36 @@ function doPost(e) {
     }
 
     async function refreshBankReconcileSheet(silent = false) {
-      if (!state.bankScriptUrl) {
-        if (!silent) openBankModal();
-        return;
-      }
-      const icon = document.getElementById('refreshBankIcon');
-      if (icon) icon.classList.add('fa-spin');
+      if (!state.bankScriptUrl) return;
       try {
-        let json = null;
-        try {
-          const res = await fetch(`${state.bankScriptUrl}${state.bankScriptUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
-          json = await res.json();
-        } catch (_) {
-          json = await fetchJsonp(state.bankScriptUrl);
-        }
+        const json = await fetchJsonp(state.bankScriptUrl);
         if (json && Array.isArray(json.transactions)) {
-          state.bankTransactions = json.transactions.map(t => ({
-            date: parseShortSheetDate(t.date),
-            description: String(t.description || '').trim(),
-            category: String(t.category || 'Chase Checking').trim(),
-            amount: parseFloat(t.amount) || 0
-          }));
+          state.bankTransactions = json.transactions;
+          state.bankLiveConnected = true;
           saveAllStorage();
           renderAll();
-          if (!silent) showToast(`Synced ${state.bankTransactions.length} Chase bank transactions!`, 'success');
+          if (!silent) showToast(`Loaded ${json.transactions.length} Chase bank rows!`, 'success');
         }
       } catch (err) {
-        if (!silent) showToast('Could not reach Bank Reconciliation Google Sheet.', 'info');
-      } finally {
-        if (icon) icon.classList.remove('fa-spin');
+        if (!silent) showToast('Could not reach Chase Bank sheet.', 'info');
       }
     }
 
-    // =========================================================================
-    // 10. CSV EXPORTS, CLIPBOARD & HELPER UTILITIES
-    // =========================================================================
     function exportOrdersCsv() {
-      const headers = ['Order_ID', 'Pickup_Date', 'Customer_Name', 'Phone', 'Event_Type', 'Theme_Title', 'Tiers', 'Tier_Specs', 'Frosting_Colors', 'Notes', 'Total_Price', 'Advance_Paid', 'Advance_Mode', 'Final_Paid', 'Production_Phase'];
+      const headers = ['Order_ID', 'Pickup_Date', 'Customer_Name', 'Phone', 'Event_Type', 'Theme_Title', 'Tiers', 'Tier_Specs', 'Frosting_Colors', 'Notes', 'Total_Price', 'Advance_Paid', 'Advance_Mode', 'Final_Paid', 'Phase'];
       const rows = state.orders.map(o => [
-        o.id, o.pickupDate, o.customerName, o.phone, o.eventType,
-        o.themeTitle, o.tiers, o.tierSpecs, o.frostingColors, o.notes,
-        o.totalPrice, o.advancePaid, o.advanceMode, o.finalPaid, o.phase
+        o.id, o.pickupDate, o.customerName, o.phone, o.eventType, o.themeTitle, o.tiers, o.tierSpecs, o.frostingColors, o.notes, o.totalPrice, o.advancePaid, o.advanceMode, o.finalPaid, o.phase
       ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
-      downloadCsv([headers.join(','), ...rows].join('\n'), 'cakeflakes_orders.csv');
-    }
-
-    function exportExpensesCsv() {
-      const headers = ['Date', 'Account', 'Merchant', 'Category', 'Net_Amount', 'Deductible'];
-      const rows = getCombinedExpenseRows().map(r => [
-        r.date, r.account, r.merchant, r.category, r.amount, r.isBusiness !== false ? 'Yes' : 'No'
-      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
-      downloadCsv([headers.join(','), ...rows].join('\n'), 'cakeflakes_expenses_2026.csv');
-    }
-
-    function downloadCsv(text, filename) {
-      const blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.setAttribute('download', filename);
+      a.download = 'Cakeflakes_Orders_Export.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('Exported Cakeflakes_Orders_Export.csv', 'success');
     }
 
     function copyTextViaTextarea(text, successMsg) {
@@ -2591,6 +2414,166 @@ function doPost(e) {
 
     function copyBankScript() {
       copyTextViaTextarea(document.getElementById('bankScriptBlock').textContent, 'Copied Chase Bank Reconciliation Apps Script!');
+    }
+
+    // =========================================================================
+    // 10. TAB 4: MONTHLY & QUARTERLY ROLLUP ANALYTICS & GRAPH
+    // =========================================================================
+    function setRollupYear(yr) {
+      state.rollupYear = yr;
+      renderRollupAnalyticsTab();
+    }
+
+    function renderRollupAnalyticsTab() {
+      const yr = state.rollupYear || new Date().getFullYear();
+      const yearPrefix = `${yr}-`;
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const fullMonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      const lblEl = document.getElementById('rollupYearLabelKpi');
+      if (lblEl) lblEl.textContent = yr;
+
+      const months = Array.from({ length: 12 }, (_, idx) => ({
+        monthIndex: idx,
+        short: monthNames[idx],
+        full: fullMonthNames[idx],
+        orders: 0,
+        contracted: 0,
+        collected: 0,
+        pending: 0,
+        expenses: 0
+      }));
+
+      state.orders.forEach(o => {
+        const dt = String(o.pickupDate || '');
+        if (!dt.startsWith(yearPrefix)) return;
+        const mIdx = parseInt(dt.slice(5, 7), 10) - 1;
+        if (mIdx < 0 || mIdx > 11) return;
+        const tot = parseFloat(o.totalPrice) || 0;
+        const adv = parseFloat(o.advancePaid) || 0;
+        const fin = parseFloat(o.finalPaid) || 0;
+        const bal = getOrderBalance(o);
+        months[mIdx].orders += 1;
+        months[mIdx].contracted += tot;
+        months[mIdx].collected += (adv + fin);
+        months[mIdx].pending += bal;
+      });
+
+      getCombinedExpenseRows().forEach(r => {
+        if (r.isBusiness === false) return;
+        const dt = String(r.date || '');
+        if (!dt.startsWith(yearPrefix)) return;
+        const mIdx = parseInt(dt.slice(5, 7), 10) - 1;
+        if (mIdx < 0 || mIdx > 11) return;
+        months[mIdx].expenses += (parseFloat(r.amount) || 0);
+      });
+
+      const ytdOrders = months.reduce((s, m) => s + m.orders, 0);
+      const ytdCollected = months.reduce((s, m) => s + m.collected, 0);
+      const ytdPending = months.reduce((s, m) => s + m.pending, 0);
+      const ytdExpenses = months.reduce((s, m) => s + m.expenses, 0);
+      const ytdNet = ytdCollected - ytdExpenses;
+
+      const kpiOrd = document.getElementById('rollupKpiOrders');
+      const kpiCol = document.getElementById('rollupKpiCollected');
+      const kpiPen = document.getElementById('rollupKpiPending');
+      const kpiExp = document.getElementById('rollupKpiExpenses');
+      const kpiNet = document.getElementById('rollupKpiNetSub');
+      if (kpiOrd) kpiOrd.textContent = ytdOrders;
+      if (kpiCol) kpiCol.textContent = fmtMoney(ytdCollected);
+      if (kpiPen) kpiPen.textContent = fmtMoney(ytdPending);
+      if (kpiExp) kpiExp.textContent = fmtMoney(ytdExpenses);
+      if (kpiNet) kpiNet.textContent = `Net Cash Flow: ${ytdNet >= 0 ? '+' : ''}${fmtMoney(ytdNet)}`;
+
+      const chartEl = document.getElementById('monthlyAnalyticsChart');
+      if (chartEl) {
+        const maxVal = Math.max(100, ...months.map(m => Math.max(m.collected, m.pending, m.expenses)));
+        chartEl.innerHTML = `
+          <div class="min-w-[700px] grid grid-cols-12 gap-2.5 items-end pt-6 px-2">
+            ${months.map(m => {
+              const colPct = Math.round((m.collected / maxVal) * 100);
+              const penPct = Math.round((m.pending / maxVal) * 100);
+              const expPct = Math.round((m.expenses / maxVal) * 100);
+              return `
+                <div class="flex flex-col items-center group">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-2 ${
+                    m.orders > 0 ? 'bg-berry-100 text-berry-900' : 'bg-cream-100 text-cocoa-700/60'
+                  }">${m.orders} ord</span>
+                  <div class="w-full h-44 bg-cream-50/70 rounded-xl border border-cream-200/80 px-1.5 pb-1.5 pt-3 flex items-end justify-center gap-1 relative" title="${m.full} ${yr}: ${m.orders} orders | Collected ${fmtMoney(m.collected)} | Pending ${fmtMoney(m.pending)} | Expenses ${fmtMoney(m.expenses)}">
+                    <div class="w-1/3 bg-emerald-600 rounded-t-md transition-all" style="height: ${Math.max(m.collected > 0 ? 4 : 0, colPct)}%"></div>
+                    <div class="w-1/3 bg-amber-500 rounded-t-md transition-all" style="height: ${Math.max(m.pending > 0 ? 4 : 0, penPct)}%"></div>
+                    <div class="w-1/3 bg-rose-500 rounded-t-md transition-all" style="height: ${Math.max(m.expenses > 0 ? 4 : 0, expPct)}%"></div>
+                  </div>
+                  <span class="text-xs font-bold text-cocoa-900 mt-2">${m.short}</span>
+                  <span class="text-[10px] font-semibold text-emerald-800 tabular-nums">${m.collected > 0 ? '$' + Math.round(m.collected) : '$0'}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const tbody = document.getElementById('monthlyQuarterlyRollupBody');
+      if (tbody) {
+        let rowsHtml = '';
+        for (let q = 0; q < 4; q++) {
+          const qSlice = months.slice(q * 3, q * 3 + 3);
+          qSlice.forEach(m => {
+            const net = m.collected - m.expenses;
+            rowsHtml += `
+              <tr class="hover:bg-cream-50/80 transition">
+                <td class="py-2.5 px-4 font-semibold text-cocoa-900">${m.full} ${yr}</td>
+                <td class="py-2.5 px-4 text-right font-bold tabular-nums">${m.orders}</td>
+                <td class="py-2.5 px-4 text-right tabular-nums">${fmtMoney(m.contracted)}</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-emerald-800 tabular-nums">${fmtMoney(m.collected)}</td>
+                <td class="py-2.5 px-4 text-right font-semibold tabular-nums ${m.pending > 0 ? 'text-amber-800' : 'text-cocoa-700/50'}">${fmtMoney(m.pending)}</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-rose-700 tabular-nums">${fmtMoney(m.expenses)}</td>
+                <td class="py-2.5 px-4 text-right font-bold tabular-nums ${net >= 0 ? 'text-emerald-900' : 'text-rose-800'}">${net >= 0 ? '+' : ''}${fmtMoney(net)}</td>
+              </tr>
+            `;
+          });
+
+          const qOrd = qSlice.reduce((s, m) => s + m.orders, 0);
+          const qCon = qSlice.reduce((s, m) => s + m.contracted, 0);
+          const qCol = qSlice.reduce((s, m) => s + m.collected, 0);
+          const qPen = qSlice.reduce((s, m) => s + m.pending, 0);
+          const qExp = qSlice.reduce((s, m) => s + m.expenses, 0);
+          const qNet = qCol - qExp;
+
+          rowsHtml += `
+            <tr class="bg-cream-100/90 border-y border-cream-300 font-bold text-cocoa-900">
+              <td class="py-3 px-4 text-berry-800">Q${q + 1} ${yr} Rollup Subtotal</td>
+              <td class="py-3 px-4 text-right tabular-nums">${qOrd}</td>
+              <td class="py-3 px-4 text-right tabular-nums">${fmtMoney(qCon)}</td>
+              <td class="py-3 px-4 text-right text-emerald-900 tabular-nums">${fmtMoney(qCol)}</td>
+              <td class="py-3 px-4 text-right text-amber-900 tabular-nums">${fmtMoney(qPen)}</td>
+              <td class="py-3 px-4 text-right text-rose-800 tabular-nums">${fmtMoney(qExp)}</td>
+              <td class="py-3 px-4 text-right tabular-nums ${qNet >= 0 ? 'text-emerald-900' : 'text-rose-800'}">${qNet >= 0 ? '+' : ''}${fmtMoney(qNet)}</td>
+            </tr>
+          `;
+        }
+
+        rowsHtml += `
+          <tr class="bg-cocoa-900 text-white font-bold">
+            <td class="py-3.5 px-4">Full Year ${yr} Total Rollup</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${ytdOrders}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${fmtMoney(months.reduce((s, m) => s + m.contracted, 0))}</td>
+            <td class="py-3.5 px-4 text-right text-emerald-300 tabular-nums">${fmtMoney(ytdCollected)}</td>
+            <td class="py-3.5 px-4 text-right text-amber-300 tabular-nums">${fmtMoney(ytdPending)}</td>
+            <td class="py-3.5 px-4 text-right text-rose-300 tabular-nums">${fmtMoney(ytdExpenses)}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${ytdNet >= 0 ? '+' : ''}${fmtMoney(ytdNet)}</td>
+          </tr>
+        `;
+        tbody.innerHTML = rowsHtml;
+      }
+    }
+
+    // =========================================================================
+    // 11. SHARED UTILITIES
+    // =========================================================================
+    function isChristmasCakeOrder(o) {
+      const hay = `${o?.eventType || ''} ${o?.themeTitle || ''}`.toLowerCase();
+      return hay.includes('christmas');
     }
 
     function getPhaseMeta(phaseName) {
